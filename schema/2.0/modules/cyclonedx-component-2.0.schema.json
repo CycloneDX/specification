@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cyclonedx.org/schema/2.0/modules/cyclonedx-component-2.0.schema.json",
-  "type": "null",
+  "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
   "title": "CycloneDX Component Module",
   "$comment" : "OWASP CycloneDX is an Ecma International standard (ECMA-424) developed in collaboration between the OWASP Foundation and Ecma Technical Committee 54 (TC54). The standard is published under a royalty-free patent policy. This JSON schema is the reference implementation and is licensed under the Apache License 2.0.",
   "$defs": {
@@ -32,7 +32,7 @@
         "refId": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refIdType",
           "title": "Reference Identifier",
-          "description": "An identifier which can be used to reference the component elsewhere in the document. Every `refId` shall be unique within the document.\nValue should not start with the BOM-Link intro 'urn:cdx:' to avoid conflicts with BOM-Links."
+          "description": "An identifier which can be used to reference the component elsewhere in the document. Every `refId` shall be unique within the document."
         },
         "parties": {
           "$ref": "cyclonedx-party-2.0.schema.json#/$defs/parties"
@@ -47,40 +47,40 @@
         "group": {
           "type": "string",
           "title": "Component Group",
-          "description": "The grouping name or identifier. This will often be a shortened, single name of the company or project that produced the component, or the source package or domain name. Whitespace and special characters should be avoided. Examples include: apache, org.apache.commons, and apache.org.",
-          "examples": ["com.acme"]
+          "description": "The grouping name or identifier. This will often be a shortened, single name of the company or project that produced the component, or the source package or domain name. Whitespace and special characters should be avoided.",
+          "examples": ["com.acme", "apache", "org.apache.commons", "apache.org"]
         },
         "name": {
           "type": "string",
           "title": "Component Name",
-          "description": "The name of the component. This will often be a shortened, single name of the component. Examples: commons-lang3 and jquery",
-          "examples": ["tomcat-catalina"]
+          "description": "The name of the component. This will often be a shortened, single name of the component.",
+          "examples": ["tomcat-catalina", "commons-lang3", "jquery"]
         },
         "version": {
           "$ref": "#/$defs/version",
           "title": "Component Version",
-          "description": "The component version. The version should ideally comply with semantic versioning but is not enforced.\nMust be used exclusively, either 'version' or 'versionRange', but not both."
+          "description": "The component version. The version should ideally comply with semantic versioning but is not enforced.\nShall be used exclusively, either `version` or `versionRange`, but not both."
         },
         "versionRange": {
           "$ref": "#/$defs/versionRange",
           "title": "Component Version Range",
-          "description": "For an external component, this specifies the accepted version range.\nThe value must adhere to the Package URL Version Range syntax (vers), as defined at <https://github.com/package-url/vers-spec\nMay only be used if `.isExternal` is set to `true`.\nMust be used exclusively, either 'version' or 'versionRange', but not both."
+          "description": "For an external component, this specifies the accepted version range.\nThe value shall adhere to the Package URL Version Range syntax (vers), as defined at <https://github.com/package-url/vers-spec>.\nMay only be used if `isExternal=true`.\nShall be used exclusively, either `version` or `versionRange`, but not both."
         },
         "isExternal": {
           "type": "boolean",
           "title": "Component Is External",
-          "description": "Determine whether this component is external.\nAn external component is one that is not part of an assembly, but is expected to be provided by the environment, regardless of the component's `.scope`. This setting can be useful for distinguishing which components are bundled with the product and which can be relied upon to be present in the deployment environment.\nThis may be set to `true` for runtime components only. For the subject of an inventory statement, it shall be `false`.",
+          "description": "Determine whether this component is external.\nAn external component is one that is not part of an assembly, but is expected to be provided by the environment, regardless of the component's `scope`. This setting can be useful for distinguishing which components are bundled with the product and which can be relied upon to be present in the deployment environment.\nThis may be set to `true` for runtime components only. For the subject of an inventory statement, it shall be `false`.",
           "default": false
         },
         "description": {
           "type": "string",
           "title": "Component Description",
-          "description": "Specifies a description for the component"
+          "description": "Specifies a description for the component."
         },
         "scope": {
           "$ref": "#/$defs/componentScope",
           "title": "Component Scope",
-          "description": "Specifies the scope of the component. If scope is not specified, 'required' scope SHOULD be assumed by the consumer of the BOM.",
+          "description": "Specifies the scope of the component. If scope is not specified, `\"required\"` scope SHOULD be assumed by the consumer of the BOM.",
           "default": "required"
         },
         "hashes": {
@@ -178,7 +178,7 @@
           "items": {"$ref": "#/$defs/componentEntry"},
           "uniqueItems": true,
           "title": "Components",
-          "description": "A list of entries included in the parent component, including software, hardware, and services. Entries may be concrete components, references to components declared elsewhere, or component-choice wrappers expressing conditional or alternate relationships. This is not a dependency tree. It provides a way to specify a hierarchical representation of component assemblies, similar to system &#8594; subsystem &#8594; parts assembly in physical supply chains."
+          "description": "A list of entries included in the parent component, including software, hardware, and services. Entries may be concrete components, references to components declared elsewhere, or component-choice wrappers expressing conditional or alternate relationships. This is not a dependency tree. It provides a way to specify a hierarchical representation of component assemblies, similar to system → subsystem → parts assembly in physical supply chains."
         },
         "evidence": {
           "$ref": "#/$defs/componentEvidence",
@@ -200,13 +200,13 @@
         "modelProperties": {
           "$ref": "cyclonedx-ai-ml-2.0.schema.json#/$defs/modelProperties",
           "title": "AI/ML Model Properties",
-          "description": "Intrinsic technical characteristics of a machine learning model. This object SHOULD be specified for any component of type `machine-learning-model` and shall not be specified for other component types."
+          "description": "Intrinsic technical characteristics of a machine learning model. This object SHOULD be specified for any component with `type=\"machine-learning-model\"` and shall not be specified for other component types."
         },
         "data": {
           "type": "array",
           "items": {"$ref": "#/$defs/componentData"},
           "title": "Data",
-          "description": "This object SHOULD be specified for any component of type `data` and must not be specified for other component types."
+          "description": "This object SHOULD be specified for any component with `type=\"data\"` and shall not be specified for other component types."
         },
         "cryptoProperties": {
           "$ref": "cyclonedx-cryptography-2.0.schema.json#/$defs/cryptoProperties",
@@ -218,32 +218,32 @@
         "classification": {
           "$ref": "cyclonedx-physical-2.0.schema.json#/$defs/classification",
           "title": "Classification",
-          "description": "Hierarchical classification of the item, with optional taxonomy codes from external standards. This object may only be specified for components of type `device` or `material` and shall not be specified for other component types."
+          "description": "Hierarchical classification of the item, with optional taxonomy codes from external standards. This object may only be specified for components with `type=\"device\"` or `type=\"material\"`, and shall not be specified for other component types."
         },
         "boardLocation": {
           "$ref": "cyclonedx-physical-2.0.schema.json#/$defs/boardLocation",
           "title": "Board Location",
-          "description": "Placement of the item on a printed circuit board, panel, or assembly. This object may only be specified for components of type `device` and shall not be specified for other component types."
+          "description": "Placement of the item on a printed circuit board, panel, or assembly. This object may only be specified for components with `type=\"device\"` and shall not be specified for other component types."
         },
         "deviceType": {
           "$ref": "cyclonedx-physical-2.0.schema.json#/$defs/deviceType",
           "title": "Device Type",
-          "description": "Package or mounting style of the physical item, expressed as a predefined device type or a custom device type. This object may only be specified for components of type `device` and shall not be specified for other component types."
+          "description": "Package or mounting style of the physical item, expressed as a predefined device type or a custom device type. This object may only be specified for components with `type=\"device\"` and shall not be specified for other component types."
         },
         "leadTime": {
           "$ref": "cyclonedx-physical-2.0.schema.json#/$defs/leadTime",
           "title": "Lead Time",
-          "description": "Supplier lead time for procuring the item. This object may only be specified for components of type `device` or `material` and shall not be specified for other component types."
+          "description": "Supplier lead time for procuring the item. This object may only be specified for components with `type=\"device\"` or `type=\"material\"`, and shall not be specified for other component types."
         },
         "materialForm": {
           "$ref": "cyclonedx-physical-2.0.schema.json#/$defs/materialForm",
           "title": "Material Form",
-          "description": "Physical form in which the material is supplied, expressed as a predefined material form or a custom material form. This object may only be specified for components of type `material` and shall not be specified for other component types."
+          "description": "Physical form in which the material is supplied, expressed as a predefined material form or a custom material form. This object may only be specified for components with `type=\"material\"`, and shall not be specified for other component types."
         },
         "quantity": {
           "$ref": "cyclonedx-physical-2.0.schema.json#/$defs/quantity",
           "title": "Quantity",
-          "description": "The quantity of the item in the context in which it is declared, such as the number of identical parts within the enclosing assembly or the amount of material in the described lot. This object may only be specified for components of type `device` or `material` and shall not be specified for other component types."
+          "description": "The quantity of the item in the context in which it is declared, such as the number of identical parts within the enclosing assembly or the amount of material in the described lot. This object may only be specified for components with `type=\"device\"` or `type=\"material\"`, and shall not be specified for other component types."
         },
         "certifications": {
           "type": "array",
@@ -268,7 +268,7 @@
             "format": "iri-reference"
           },
           "title": "Endpoints",
-          "description": "The endpoint URIs of the service. Multiple endpoints are allowed. May only be used for components of type `service`.",
+          "description": "The endpoint URIs of the service. Multiple endpoints are allowed. May only be used for components with `type=\"service\"`.",
           "examples": ["https://example.com/api/v1/ticker"]
         },
         "dataProfiles": {
@@ -276,7 +276,7 @@
           "uniqueItems": true,
           "items": {"$ref": "cyclonedx-data-2.0.schema.json#/$defs/dataProfileChoice"},
           "title": "Data Profiles",
-          "description": "The data handled by the service, characterized by data profiles. Each entry is either an inline profile object or a reference using bom-link or `refId` to a previously declared profile, typically declared in the definitions. May only be used for components of type `service`. Data movement is intentionally not expressed here: flow direction, sources, destinations, authentication, and boundary crossings are modelled via blueprint flows, assets, and boundaries, which reference this component by `refId`."
+          "description": "The data handled by the service, characterized by data profiles. Each entry is either an inline profile object or a reference using bom-link or `refId` to a previously declared profile, typically declared in the definitions. May only be used for components with `type=\"service\"`. Data movement is intentionally not expressed here: flow direction, sources, destinations, authentication, and boundary crossings are modelled via blueprint flows, assets, and boundaries, which reference this component by `refId`."
         },
         "tags": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/tags",
@@ -301,7 +301,7 @@
           }
         },
         {
-          "description": "Requirement: 'versionRange' must not be present when 'isExternal' is `false`.",
+          "description": "Requirement: `versionRange` shall not be present when `isExternal=false`.",
           "if": {
             "properties": { "isExternal": { "const": false } }
           },
@@ -311,7 +311,7 @@
           "else": true
         },
         {
-          "description": "Requirement: `classification`, `leadTime`, and `quantity` may only be present when `type` is `device` or `material`.",
+          "description": "Requirement: `classification`, `leadTime`, and `quantity` may only be present when `type=\"device\"` or `type=\"material\"`.",
           "if": {
             "properties": { "type": { "enum": ["device", "material"] } },
             "required": ["type"]
@@ -326,7 +326,7 @@
           }
         },
         {
-          "description": "Requirement: `boardLocation` and `deviceType` may only be present when `type` is `device`.",
+          "description": "Requirement: `boardLocation` and `deviceType` may only be present when `type=\"device\"`.",
           "if": {
             "properties": { "type": { "const": "device" } },
             "required": ["type"]
@@ -340,7 +340,7 @@
           }
         },
         {
-          "description": "Requirement: `materialForm` may only be present when `type` is `material`.",
+          "description": "Requirement: `materialForm` may only be present when `type=\"material\"`.",
           "if": {
             "properties": { "type": { "const": "material" } },
             "required": ["type"]
@@ -354,7 +354,7 @@
         },
         {
           "title": "Service Requirement",
-          "description": "Requirement: endpoints and dataProfiles may only be used for components of type `service`.",
+          "description": "Requirement: `endpoints` and `dataProfiles` may only be used for components with `type=\"service\"`.",
           "if": {
             "properties": { "type": { "const": "service" } }
           },
@@ -424,7 +424,7 @@
     },
     "componentEntry": {
       "title": "Component Entry",
-      "description": "An entry in a components array. A concrete component, a reference to a component declared elsewhere, or a component-choice wrapper that expresses a conditional or alternate relationship between two or more entries. An entry with a `ref` property is a reference; an entry whose `type` is `component-choice` is a choice; any other entry is a component.",
+      "description": "An entry in a `components` array. A concrete component, a reference to a component declared elsewhere, or a component-choice wrapper that expresses a conditional or alternate relationship between two or more entries. An entry with a `ref` property is a reference; an entry with `type=\"component-choice\"` is a choice; any other entry is a component.",
       "oneOf": [
         { "$ref": "#/$defs/component" },
         { "$ref": "#/$defs/componentReference" },
@@ -445,12 +445,12 @@
         "type": {
           "const": "component-choice",
           "title": "Type",
-          "description": "Discriminator for a component-choice entry. The value shall be the literal string `component-choice`."
+          "description": "Discriminator for a component-choice entry. The value shall be the literal string `\"component-choice\"`."
         },
         "refId": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refIdType",
           "title": "Reference Identifier",
-          "description": "An identifier which can be used to reference the component-choice elsewhere in the document. Every `refId` shall be unique within the document.\nValue should not start with the BOM-Link intro 'urn:cdx:' to avoid conflicts with BOM-Links."
+          "description": "An identifier which can be used to reference the component-choice elsewhere in the document. Every `refId` shall be unique within the document."
         },
         "name": {
           "type": "string",
@@ -507,7 +507,7 @@
       ]
     },
     "versionRange": {
-      "description": "A version range specified in Package-URL Version Range syntax (vers) which is defined at https://github.com/package-url/vers-spec",
+      "description": "A version range specified in Package-URL Version Range syntax (vers) which is defined at <https://github.com/package-url/vers-spec>.",
       "type": "string",
       "minLength": 1,
       "maxLength": 4096,
@@ -574,7 +574,7 @@
         "refId": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refIdType",
           "title": "Reference Identifier",
-          "description": "An identifier which can be used to reference this license evidence elsewhere in the document. Every `refId` shall be unique within the document.\nValue should not start with the BOM-Link intro 'urn:cdx:' to avoid conflicts with BOM-Links."
+          "description": "An identifier which can be used to reference this license evidence elsewhere in the document. Every `refId` shall be unique within the document."
         },
         "license": {
           "allOf": [
@@ -603,7 +603,7 @@
           "minimum": 0,
           "maximum": 1,
           "title": "Confidence",
-          "description": "The overall confidence of the detection from 0 to 1, where 1 is 100% confidence."
+          "description": "The overall confidence of the detection from `0` to `1`, where `1` is 100% confidence."
         },
         "methods": {
           "type": "array",
@@ -651,7 +651,7 @@
         "refId": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refIdType",
           "title": "Reference Identifier",
-          "description": "An identifier which can be used to reference this copyright evidence elsewhere in the document. Every `refId` shall be unique within the document.\nValue should not start with the BOM-Link intro 'urn:cdx:' to avoid conflicts with BOM-Links."
+          "description": "An identifier which can be used to reference this copyright evidence elsewhere in the document. Every `refId` shall be unique within the document."
         },
         "text": {
           "type": "string",
@@ -663,7 +663,7 @@
           "minimum": 0,
           "maximum": 1,
           "title": "Confidence",
-          "description": "The overall confidence of the detection from 0 to 1, where 1 is 100% confidence."
+          "description": "The overall confidence of the detection from `0` to `1`, where `1` is 100% confidence."
         },
         "methods": {
           "type": "array",
@@ -716,7 +716,7 @@
           "minimum": 0,
           "maximum": 1,
           "title": "Confidence",
-          "description": "The overall confidence of the evidence from 0 - 1, where 1 is 100% confidence."
+          "description": "The overall confidence of the evidence from `0` to `1`, where `1` is 100% confidence."
         },
         "concludedValue": {
           "type": "string",
@@ -760,7 +760,7 @@
         "refId": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refIdType",
           "title": "Reference Identifier",
-          "description": "An identifier which can be used to reference the dataset elsewhere in the document. Every `refId` shall be unique within the document.\nValue should not start with the BOM-Link intro 'urn:cdx:' to avoid conflicts with BOM-Links."
+          "description": "An identifier which can be used to reference the dataset elsewhere in the document. Every `refId` shall be unique within the document."
         },
         "type": {
           "title": "Type of Data",
@@ -847,12 +847,12 @@
         "configurationRef": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refLinkType",
           "title": "Configuration Reference",
-          "description": "The `refId` of the configuration that determines this component's configuration. Typically points to a component of type 'data' whose data type is 'configuration'."
+          "description": "The `refId` of the configuration that determines this component's configuration. Typically points to a component with `type=\"data\"` whose `data` entry has `type=\"configuration\"`."
         },
         "changeMechanism": {
           "type": "array",
           "title": "Change Mechanism",
-          "description": "The step or steps required to apply a change to this component's configuration. When more than one value is present, all are required (for example, a software update followed by a restart). Values are roughly ordered from least to most disruptive. Use a single value of 'not-possible' when the configuration cannot be changed.",
+          "description": "The step or steps required to apply a change to this component's configuration. When more than one value is present, all are required (for example, a software update followed by a restart). Values are roughly ordered from least to most disruptive. Use a single value of `\"not-possible\"` when the configuration cannot be changed.",
           "uniqueItems": true,
           "items": {
             "enum": [
@@ -899,7 +899,8 @@
       "additionalProperties": false,
       "properties": {
         "refId": {
-          "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refIdType"
+          "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refIdType",
+          "description": "An identifier which can be used to reference the element elsewhere in the document. Every `refId` shall be unique within the document."
         },
         "party": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refLinkType",
@@ -1116,7 +1117,6 @@
       "oneOf": [
         {
           "title": "Predefined Activity",
-          "type": "string",
           "enum": [
             "design",
             "data-collection",
@@ -1242,7 +1242,6 @@
       "oneOf": [
         {
           "title": "Predefined Energy Source",
-          "type": "string",
           "enum": [
             "coal",
             "oil",
@@ -1309,7 +1308,7 @@
       "properties": {
         "refId": {
           "title": "Reference Identifier",
-          "description": "An optional identifier which can be used to reference the energy provider elsewhere using a `refId` or bom-link.",
+          "description": "An identifier which can be used to reference the energy provider elsewhere using a `refId` or bom-link.",
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refIdType"
         },
         "description": {

@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cyclonedx.org/schema/2.0/modules/cyclonedx-common-2.0.schema.json",
-  "type": "null",
+  "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
   "title": "CycloneDX Common Module",
   "$comment" : "OWASP CycloneDX is an Ecma International standard (ECMA-424) developed in collaboration between the OWASP Foundation and Ecma Technical Committee 54 (TC54). The standard is published under a royalty-free patent policy. This JSON schema is the reference implementation and is licensed under the Apache License 2.0.",
   "$defs": {
     "refIdType": {
-      "description": "Identifier for referable and therefore interlinkable elements.\nValue shall not start with the BOM-Link intro 'urn:cdx:' to avoid conflicts with BOM-Links.",
+      "description": "Identifier for referable and therefore interlinkable elements.\nValue shall not start with the BOM-Link intro `\"urn:cdx:\"` to avoid conflicts with BOM-Links.",
       "type": "string",
       "minLength": 1,
       "pattern": "^(?!urn:cdx:)"
@@ -14,11 +14,11 @@
     "refLinkType": {
       "description": "Descriptor for an element identified by the attribute `refId` in the same BOM document.\nIn contrast to `bomLinkElementType`.",
       "allOf": [{ "$ref": "#/$defs/refIdType" }],
-      "$comment": "value-range is same as 'refIdType'"
+      "$comment": "value-range is same as `refIdType`"
     },
     "bomLinkDocumentType": {
       "title": "BOM-Link Document",
-      "description": "Descriptor for another BOM document. See https://cyclonedx.org/capabilities/bomlink/",
+      "description": "Descriptor for another BOM document. See <https://cyclonedx.org/capabilities/bomlink/>.",
       "type": "string",
       "format": "iri-reference",
       "pattern": "^urn:cdx:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[1-9][0-9]*$",
@@ -26,7 +26,7 @@
     },
     "bomLinkElementType": {
       "title": "BOM-Link Element",
-      "description": "Descriptor for an element in a BOM document. See https://cyclonedx.org/capabilities/bomlink/",
+      "description": "Descriptor for an element in a BOM document. See <https://cyclonedx.org/capabilities/bomlink/>.",
       "type": "string",
       "format": "iri-reference",
       "pattern": "^urn:cdx:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[1-9][0-9]*#.+$",
@@ -132,7 +132,7 @@
         },
         "encoding": {
           "title": "Encoding",
-          "description": "Specifies the optional encoding the text is represented in.",
+          "description": "Specifies the encoding the text is represented in.",
           "enum": [
             "base64"
           ],
@@ -186,7 +186,7 @@
         "comment": {
           "type": "string",
           "title": "Comment",
-          "description": "A comment describing the external reference"
+          "description": "A comment describing the external reference."
         },
         "type": {
           "title": "Type",
@@ -258,9 +258,9 @@
             "chat": "Real-time chat platform",
             "documentation": "Documentation, guides, or how-to instructions",
             "support": "Community or commercial support",
-            "source-distribution": "The location where the source code distributable can be obtained. This is often an archive format such as zip or tgz. The source-distribution type complements use of the version control (vcs) type.",
+            "source-distribution": "The location where the source code distributable can be obtained. This is often an archive format such as zip or tgz. The `\"source-distribution\"` type complements use of the version control (`\"vcs\"`) type.",
             "distribution": "Direct or repository download location",
-            "distribution-intake": "The location where a component was published to. This is often the same as \"distribution\" but may also include specialized publishing processes that act as an intermediary.",
+            "distribution-intake": "The location where a component was published to. This is often the same as `\"distribution\"` but may also include specialized publishing processes that act as an intermediary.",
             "license": "The reference to the license file. If a license URL has been defined in the license node, it should also be defined as an external reference for completeness.",
             "build-meta": "Build-system specific meta file (i.e. pom.xml, package.json, .nuspec, etc)",
             "build-system": "Reference to an automated build system",
@@ -290,7 +290,7 @@
             "certification-report": "Industry, regulatory, or other certification from an accredited (if applicable) certification body.",
             "codified-infrastructure": "Code or configuration that defines and provisions virtualized infrastructure, commonly referred to as Infrastructure as Code (IaC).",
             "quality-metrics": "Report or system in which quality metrics can be obtained.",
-            "poam": "Plans of Action and Milestones (POA&M) complement an \"attestation\" external reference. POA&M is defined by NIST as a \"document that identifies tasks needing to be accomplished. It details resources required to accomplish the elements of the plan, any milestones in meeting the tasks and scheduled completion dates for the milestones\".",
+            "poam": "Plans of Action and Milestones (POA&M) complement an `\"attestation\"` external reference. POA&M is defined by NIST as a \"document that identifies tasks needing to be accomplished. It details resources required to accomplish the elements of the plan, any milestones in meeting the tasks and scheduled completion dates for the milestones\".",
             "perspective": "A CycloneDX perspective defines a domain-specific view, enabling different audiences to interpret and navigate the data through their own conceptual lens.",
             "electronic-signature": "An e-signature is commonly a scanned representation of a written signature or a stylized script of the person's name.",
             "digital-signature": "A signature that leverages cryptography, typically public/private key pairs, which provides strong authenticity verification.",
@@ -299,7 +299,7 @@
             "patent-family": "References information about a patent family which may be defined in human-readable documents or in machine-readable formats such as CycloneDX or ST.96. A patent family is a group of related patent applications or granted patents that cover the same or similar invention. For detailed patent family information or to reference the information provided directly by patent offices, it is recommended to leverage standards from the World Intellectual Property Organization (WIPO) such as [ST.96](https://www.wipo.int/standards/en/st96).",
             "patent-assertion" : "References assertions made regarding patents associated with a component or service. Assertions distinguish between ownership, licensing, and other relevant interactions with patents.",
             "citation": "A reference to external citations applicable to the object identified in a CycloneDX artifact or payload or the CycloneDX artifact or payload itself. When used with a BOM-Link, this allows offloading citations into a separate CycloneDX artifacts or payloads.",
-            "swid-tag": "A Software Identification (SWID) tag document conforming to ISO/IEC 19770-2. The reference resolves to the XML SoftwareIdentity document itself, including all of its metadata (entities, evidence, payload, links, and meta elements). This is distinct from the `swid` identifier scheme, which carries only the tagId of a SWID tag.",
+            "swid-tag": "A Software Identification (SWID) tag document conforming to ISO/IEC 19770-2. The reference resolves to the XML SoftwareIdentity document itself, including all of its metadata (entities, evidence, payload, links, and meta elements). This is distinct from the `\"swid\"` identifier scheme, which carries only the `tagId` of a SWID tag.",
             "gs1-digital-link": "A [GS1 Digital Link URI](https://ref.gs1.org/standards/digital-link/uri-syntax/) that connects the component's GS1 identification key, such as a GTIN, to online sources of information, including product data, safety documentation, digital product passports, and recall status. The URI may include key qualifiers, such as a batch or serial number, enabling identification at the class, batch, or individual item level. Component identity shall be derived from the component's identifiers, not from keys embedded in this URI.",
             "other": "Use this if no other types accurately describe the purpose of the external reference."
           }
@@ -323,7 +323,7 @@
       "properties": {
         "refId": {
           "title": "Reference Identifier",
-          "description": "An optional identifier which can be used to reference the address elsewhere in the document. Every `refId` shall be unique within the document.\nValue should not start with the BOM-Link intro 'urn:cdx:' to avoid conflicts with BOM-Links.",
+          "description": "An identifier which can be used to reference the address elsewhere in the document. Every `refId` shall be unique within the document.",
           "$ref": "#/$defs/refIdType"
         },
         "country": {
@@ -371,12 +371,12 @@
         "refId": {
           "$ref": "#/$defs/refIdType",
           "title": "Reference Identifier",
-          "description": "An optional identifier which can be used to reference the object elsewhere in the document. Every `refId` shall be unique within the document.\nValue should not start with the BOM-Link intro 'urn:cdx:' to avoid conflicts with BOM-Links."
+          "description": "An identifier which can be used to reference the object elsewhere in the document. Every `refId` shall be unique within the document."
         },
         "name": {
           "type": "string",
           "title": "Organization Name",
-          "description": "The name of the organization",
+          "description": "The name of the organization.",
           "examples": [
             "Example Inc."
           ]
@@ -384,7 +384,7 @@
         "address": {
           "$ref": "#/$defs/postalAddress",
           "title": "Organization Address",
-          "description": "The physical address (location) of the organization"
+          "description": "The physical address (location) of the organization."
         },
         "url": {
           "type": "array",
@@ -419,12 +419,12 @@
         "refId": {
           "$ref": "#/$defs/refIdType",
           "title": "Reference Identifier",
-          "description": "An optional identifier which can be used to reference the object elsewhere in the document. Every `refId` shall be unique within the document.\nValue should not start with the BOM-Link intro 'urn:cdx:' to avoid conflicts with BOM-Links."
+          "description": "An identifier which can be used to reference the object elsewhere in the document. Every `refId` shall be unique within the document."
         },
         "name": {
           "type": "string",
           "title": "Name",
-          "description": "The name of a contact",
+          "description": "The name of a contact.",
           "examples": ["Contact name"]
         },
         "email": {
@@ -535,7 +535,7 @@
         "distribution": {
           "type": "array",
           "title": "Origin Distribution",
-          "description": "The distribution of the origin across regions. The percentages of all entries shall total 100, within rounding of the stated precision.",
+          "description": "The distribution of the origin across regions. The percentages of all entries shall total `100`, within rounding of the stated precision.",
           "minItems": 1,
           "items": { "$ref": "#/$defs/originRegion" }
         }
@@ -551,7 +551,7 @@
         "isoCode": {
           "type": "string",
           "title": "ISO Code",
-          "description": "The country or subdivision of origin, expressed as an ISO 3166-1 alpha-2 country code (for example, 'CA' for Canada) or an ISO 3166-2 subdivision code (for example, 'US-CA' for California, United States).",
+          "description": "The country or subdivision of origin, expressed as an ISO 3166-1 alpha-2 country code (for example, `\"CA\"` for Canada) or an ISO 3166-2 subdivision code (for example, `\"US-CA\"` for California, United States).",
           "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$",
           "examples": [ "CA", "US-CA" ]
         },
@@ -564,7 +564,7 @@
         "percentage": {
           "type": "number",
           "title": "Percentage",
-          "description": "The percentage of the whole attributable to this region. The percentages of all entries in a distribution must total 100, within rounding of the stated precision.",
+          "description": "The percentage of the whole attributable to this region. The percentages of all entries in a distribution shall total `100`, within rounding of the stated precision.",
           "minimum": 0,
           "maximum": 100
         },
@@ -607,12 +607,11 @@
     "extensibleProperties": {
       "type": "object",
       "title": "Extensible Properties",
-      "$comment": "This is a mixin. It intentionally does NOT restrict additional/unevaluated properties itself; schemas composing it via `allOf` are expected to close themselves with `unevaluatedProperties: false` so that both their own defined properties and these patternProperties remain usable.",
+      "$comment": "This is a mixin. It intentionally does NOT restrict additional/unevaluated properties itself; schemas composing it via `allOf` are expected to close themselves with `\"unevaluatedProperties\": false` so that both their own defined properties and these patternProperties remain usable.",
       "patternProperties": {
         "^ext:[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}:.+$": {
-          "description": "CycloneDX supports a structured and namespace-aware mechanism for extensibility through the use of extensible properties. This mechanism enables organizations, ecosystems, and tool vendors to safely introduce custom properties without conflicting with the core schema or other extensions.\n\nExtensible properties are defined as a JSON object whose keys must conform to a strict pattern that resembles a reverse domain name structure, prefixed with ext:. This pattern provides a namespacing convention that aligns with well-established practices in other structured formats (e.g., XML namespaces).\n\nValues that are objects must declare the schema they conform to via `$schema`. This requirement applies recursively to objects contained in arrays, at any nesting depth.",
+          "description": "CycloneDX supports a structured and namespace-aware mechanism for extensibility through the use of extensible properties. This mechanism enables organizations, ecosystems, and tool vendors to safely introduce custom properties without conflicting with the core schema or other extensions.\n\nExtensible properties are defined as a JSON object whose keys shall conform to a strict pattern that resembles a reverse domain name structure, prefixed with `\"ext:\"`. This pattern provides a namespacing convention that aligns with well-established practices in other structured formats (e.g., XML namespaces).\n\nValues that are objects shall declare the schema they conform to via `$schema`. This requirement applies recursively to objects contained in arrays, at any nesting depth.",
           "examples": [
-            "ext:<domain>:<name>",
             "ext:example.org:myExtension"
           ],
           "$ref": "#/$defs/extensibleProperties/$defs/propertyValue"
@@ -622,7 +621,7 @@
         "propertyObject": {
           "type": "object",
           "title": "Extensible Property Object",
-          "$comment": "Internal helper for extensibleProperties. Not part of the public schema API — do not reference externally; may change without notice.\n\nThis is a mixin.",
+          "$comment": "Internal helper for `extensibleProperties`. Not part of the public schema API — do not reference externally; may change without notice.\n\nThis is a mixin.",
           "required": ["$schema"],
           "properties": {
             "$schema": {
@@ -633,7 +632,7 @@
         },
         "propertyValue": {
           "title": "Extensible Property Value",
-          "$comment": "Internal helper for extensibleProperties. Not part of the public schema API — do not reference externally; may change without notice.\nRecursive: objects must declare a `$schema`, arrays may nest arbitrarily deep with the same rule applied to every item, all other values are plain scalars.",
+          "$comment": "Internal helper for `extensibleProperties`. Not part of the public schema API — do not reference externally; may change without notice.\nRecursive: objects must declare a `$schema`, arrays may nest arbitrarily deep with the same rule applied to every item, all other values are plain scalars.",
           "if": {
             "type": "object"
           },
@@ -660,7 +659,7 @@
     "baseObject": {
       "type": "object",
       "description": "Base object for all CycloneDX entities. Automatically includes support for extensible properties.",
-      "$comment": "This is a mixin. It intentionally does NOT set `unevaluatedProperties: false` — that keyword cannot see properties defined by schemas composing this one via `allOf`, and would reject them. Concrete (leaf) schemas composing this mixin must close themselves with `unevaluatedProperties: false`.",
+      "$comment": "This is a mixin. It intentionally does NOT set `\"unevaluatedProperties\": false` — that keyword cannot see properties defined by schemas composing this one via `allOf`, and would reject them. Concrete (leaf) schemas composing this mixin must close themselves with `\"unevaluatedProperties\": false`.",
       "allOf": [
         { "$ref": "#/$defs/extensibleProperties" }
       ],
@@ -678,7 +677,22 @@
       "format": "date-time",
       "title": "Timestamp",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
-      "description": "An RFC 3339-compliant UTC timestamp using Zulu time (i.e., ending with 'Z'). The format must be 'YYYY-MM-DDTHH:MM:SSZ' or include optional fractional seconds, e.g., 'YYYY-MM-DDTHH:MM:SS.sssZ'. Offsets such as '+00:00' are not allowed."
+      "description": "An RFC 3339-compliant UTC timestamp using Zulu time (i.e., ending with `\"Z\"`). The format shall be `YYYY-MM-DDTHH:MM:SSZ` or include optional fractional seconds, e.g., `YYYY-MM-DDTHH:MM:SS.sssZ`. Offsets such as `\"+00:00\"` are not allowed."
+    },
+    "duration": {
+      "type": "string",
+      "title": "Duration",
+      "$comment": "The pattern only checks the leading designator on purpose. ISO 8601 already defines the full duration syntax, and repeating it as a complex regex here would duplicate the standard. Producers and consumers are expected to follow ISO 8601 in full.",
+      "pattern": "^P",
+      "minLength": 3,
+      "description": "[ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) duration.",
+      "examples": [
+        "P1Y",
+        "P3M",
+        "P2W",
+        "P1DT12H",
+        "PT30M"
+      ]
     },
     "ordinalVersion": {
       "title": "Ordinal Version",
@@ -710,12 +724,12 @@
             "name": {
               "type": "string",
               "title": "Name",
-              "description": "The name of the lifecycle phase"
+              "description": "The name of the lifecycle phase."
             },
             "description": {
               "type": "string",
               "title": "Description",
-              "description": "The description of the lifecycle phase"
+              "description": "The description of the lifecycle phase."
             }
           }
         }
@@ -775,7 +789,7 @@
     "commit": {
       "type": "object",
       "title": "Commit",
-      "description": "Specifies an individual commit",
+      "description": "Specifies an individual commit.",
       "additionalProperties": false,
       "properties": {
         "uid": {
@@ -791,25 +805,25 @@
         },
         "author": {
           "title": "Author",
-          "description": "The author who created the changes in the commit",
+          "description": "The author who created the changes in the commit.",
           "$ref": "#/$defs/identifiableAction"
         },
         "committer": {
           "title": "Committer",
-          "description": "The person who committed or pushed the commit",
+          "description": "The person who committed or pushed the commit.",
           "$ref": "#/$defs/identifiableAction"
         },
         "message": {
           "type": "string",
           "title": "Message",
-          "description": "The text description of the contents of the commit"
+          "description": "The text description of the contents of the commit."
         }
       }
     },
     "patch": {
       "type": "object",
       "title": "Patch",
-      "description": "Specifies an individual patch",
+      "description": "Specifies an individual patch.",
       "required": [
         "type"
       ],
@@ -828,9 +842,9 @@
             "cherry-pick"
           ],
           "meta:enum": {
-            "unofficial": "A patch which is not developed by the creators or maintainers of the software being patched. Refer to [https://en.wikipedia.org/wiki/Unofficial_patch](https://en.wikipedia.org/wiki/Unofficial_patch).",
-            "monkey": "A patch which dynamically modifies runtime behavior. Refer to [https://en.wikipedia.org/wiki/Monkey_patch](https://en.wikipedia.org/wiki/Monkey_patch).",
-            "backport": "A patch which takes code from a newer version of the software and applies it to older versions of the same software. Refer to [https://en.wikipedia.org/wiki/Backporting](https://en.wikipedia.org/wiki/Backporting).",
+            "unofficial": "A patch which is not developed by the creators or maintainers of the software being patched. Refer to <https://en.wikipedia.org/wiki/Unofficial_patch>.",
+            "monkey": "A patch which dynamically modifies runtime behavior. Refer to <https://en.wikipedia.org/wiki/Monkey_patch>.",
+            "backport": "A patch which takes code from a newer version of the software and applies it to older versions of the same software. Refer to <https://en.wikipedia.org/wiki/Backporting>.",
             "cherry-pick": "A patch created by selectively applying commits from other versions or branches of the same software."
           },
           "title": "Patch Type",
@@ -838,7 +852,7 @@
         },
         "diff": {
           "title": "Diff",
-          "description": "The patch file (or diff) that shows changes. Refer to [https://en.wikipedia.org/wiki/Diff](https://en.wikipedia.org/wiki/Diff)",
+          "description": "The patch file (or diff) that shows changes. Refer to <https://en.wikipedia.org/wiki/Diff>.",
           "$ref": "#/$defs/diff"
         },
         "resolves": {
@@ -858,7 +872,7 @@
                   "ref": {
                     "title": "Reference",
                     "description": "Reference using bom-link or `refId` to the resolved item.",
-                    "$ref": "cyclonedx-common-2.0.schema.json#/$defs/elementLink"
+                    "$ref": "#/$defs/elementLink"
                   }
                 }
               }
@@ -897,18 +911,18 @@
     "diff": {
       "type": "object",
       "title": "Diff",
-      "description": "The patch file (or diff) that shows changes. Refer to https://en.wikipedia.org/wiki/Diff",
+      "description": "The patch file (or diff) that shows changes. Refer to <https://en.wikipedia.org/wiki/Diff>.",
       "additionalProperties": false,
       "properties": {
         "text": {
           "title": "Diff text",
-          "description": "Specifies the optional text of the diff",
+          "description": "Specifies the text of the diff.",
           "$ref": "#/$defs/attachment"
         },
         "url": {
           "type": "string",
           "title": "URL",
-          "description": "Specifies the URL to the diff",
+          "description": "Specifies the URL to the diff.",
           "format": "iri-reference"
         }
       }
@@ -934,27 +948,27 @@
             "security": "A special type of defect which impacts security."
           },
           "title": "Issue Type",
-          "description": "Specifies the type of issue"
+          "description": "Specifies the type of issue."
         },
         "id": {
           "type": "string",
           "title": "Issue ID",
-          "description": "The identifier of the issue assigned by the source of the issue"
+          "description": "The identifier of the issue assigned by the source of the issue."
         },
         "name": {
           "type": "string",
           "title": "Issue Name",
-          "description": "The name of the issue"
+          "description": "The name of the issue."
         },
         "description": {
           "type": "string",
           "title": "Issue Description",
-          "description": "A description of the issue"
+          "description": "A description of the issue."
         },
         "source": {
           "type": "object",
           "title": "Source",
-          "description": "The source of the issue where it is documented",
+          "description": "The source of the issue where it is documented.",
           "additionalProperties": false,
           "properties": {
             "name": {
@@ -970,7 +984,7 @@
             "url": {
               "type": "string",
               "title": "URL",
-              "description": "The url of the issue documentation as provided by the source",
+              "description": "The url of the issue documentation as provided by the source.",
               "format": "iri-reference"
             }
           }
@@ -990,25 +1004,25 @@
     "identifiableAction": {
       "type": "object",
       "title": "Identifiable Action",
-      "description": "Specifies an individual commit",
+      "description": "Specifies an individual commit.",
       "additionalProperties": false,
       "properties": {
         "timestamp": {
           "type": "string",
           "format": "date-time",
           "title": "Timestamp",
-          "description": "The timestamp in which the action occurred"
+          "description": "The timestamp in which the action occurred."
         },
         "name": {
           "type": "string",
           "title": "Name",
-          "description": "The name of the individual who performed the action"
+          "description": "The name of the individual who performed the action."
         },
         "email": {
           "type": "string",
           "format": "idn-email",
           "title": "E-mail",
-          "description": "The email address of the individual who performed the action"
+          "description": "The email address of the individual who performed the action."
         }
       }
     },
@@ -1016,7 +1030,8 @@
       "type": "string",
       "pattern": "^([a-z]{2})(-[A-Z]{2})?$",
       "title": "Locale",
-      "description": "Defines a syntax for representing two character language code (ISO-639) followed by an optional two character country code. The language code must be lower case. If the country code is specified, the country code must be upper case. The language code and country code must be separated by a minus sign. Examples: en, en-US, fr, fr-CA"
+      "description": "Defines a syntax for representing two character language code (ISO-639) followed by an optional two character country code. The language code shall be lower case. If the country code is specified, the country code shall be upper case. The language code and country code shall be separated by a minus sign.",
+      "examples": ["en", "en-US", "fr", "fr-CA"]
     },
     "signatures": {
       "$ref": "cyclonedx-jss_X590_2023_10-2.0.schema.json#/$defs/signatures",
@@ -1026,7 +1041,7 @@
     "measure": {
       "type": "object",
       "title": "Measure",
-      "description": "A quantity expressed as a numeric value and a unit. Contexts that use this definition may constrain the permitted units, as the energy and carbon dioxide equivalent measures do. Dimensionless quantities and counts use the unit one, written as 1.",
+      "description": "A quantity expressed as a numeric value and a unit. Contexts that use this definition may constrain the permitted units, as the energy and carbon dioxide equivalent measures do. Dimensionless quantities and counts use the unit one, written as `\"1\"`.",
       "additionalProperties": false,
       "required": ["value", "unit"],
       "properties": {
@@ -1052,8 +1067,7 @@
     },
     "unitSymbol": {
       "title": "Unit Symbol",
-      "description": "A predefined unit symbol. The symbols cover time, data size, throughput, compute, energy, carbon dioxide equivalent, and ratio quantities. The unit one, written as 1, is used for counts and dimensionless quantities. Where a symbol differs from its UCUM code, the code is noted in its definition.",
-      "type": "string",
+      "description": "A predefined unit symbol. The symbols cover time, data size, throughput, compute, energy, carbon dioxide equivalent, and ratio quantities. The unit one, written as `\"1\"`, is used for counts and dimensionless quantities. Where a symbol differs from its UCUM code, the code is noted in its definition.",
       "enum": [
         "ns",
         "us",
@@ -1143,11 +1157,10 @@
           "oneOf": [
             {
               "title": "Predefined Unit System",
-              "type": "string",
               "enum": ["ucum", "unece-rec20", "qudt"],
               "meta:enum": {
                 "ucum": "The [Unified Code for Units of Measure](https://ucum.org/), whose codes are case-sensitive strings such as kg, By, or {token}/s.",
-                "unece-rec20": "[UN/ECE Recommendation 20](https://unece.org/trade/uncefact/cl-recommendations), whose codes are two or three character strings such as KWH or C26.",
+                "unece-rec20": "[UN/ECE Recommendation 20](https://unece.org/trade/uncefact/cl-recommendations), whose codes are two or three character strings such as `\"KWH\"` or `\"C26\"`.",
                 "qudt": "The [QUDT](https://qudt.org/) unit vocabulary, whose codes are the unit identifiers in IRI form."
               }
             },
@@ -1191,10 +1204,12 @@
       "allOf": [
         {
           "if": {
-            "required": ["system"]
+            "required": ["system"],
+            "properties": { "system": true }
           },
           "then": {
-            "required": ["code"]
+            "required": ["code"],
+            "properties": { "code": true }
           }
         },
         {
@@ -1209,6 +1224,7 @@
           "then": {
             "properties": {
               "code": {
+                "type": "string",
                 "pattern": "^[A-Z0-9]{2,3}$"
               }
             }
@@ -1226,6 +1242,7 @@
           "then": {
             "properties": {
               "code": {
+                "type": "string",
                 "format": "iri"
               }
             }
@@ -1259,7 +1276,9 @@
           "required": ["unit"],
           "properties": {
             "unit": {"$ref": "#/$defs/energyUnits"}
-          }
+          },
+          "additionalProperties": true,
+          "$comment": "This is a mixin - a constraint on the base schema."
         }
       ]
     },
@@ -1273,7 +1292,9 @@
           "required": ["unit"],
           "properties": {
             "unit": {"$ref": "#/$defs/co2Units"}
-          }
+          },
+          "additionalProperties": true,
+          "$comment": "This is a mixin - a constraint on the base schema."
         }
       ]
     },
@@ -1283,8 +1304,8 @@
       "description": "A pair of bounds on a numeric quantity, expressed in the unit of the quantity they accompany. At least one bound shall be given.",
       "additionalProperties": false,
       "anyOf": [
-        {"required": ["lowerBound"]},
-        {"required": ["upperBound"]}
+        {"required": ["lowerBound"], "properties": {"lowerBound": true}},
+        {"required": ["upperBound"], "properties": {"upperBound": true}}
       ],
       "properties": {
         "lowerBound": {
@@ -1308,7 +1329,7 @@
       "properties": {
         "refId": {
           "$ref": "#/$defs/refIdType",
-          "description": "An optional identifier which can be used to reference the graphic elsewhere using a `refId` or bom-link."
+          "description": "An identifier which can be used to reference the graphic elsewhere using a `refId` or bom-link. Every `refId` shall be unique within the document."
         },
         "name": {
           "type": "string",

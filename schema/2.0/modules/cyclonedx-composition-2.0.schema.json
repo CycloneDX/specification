@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cyclonedx.org/schema/2.0/modules/cyclonedx-composition-2.0.schema.json",
-  "type": "null",
+  "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
   "title": "CycloneDX Composition Module",
   "$comment" : "OWASP CycloneDX is an Ecma International standard (ECMA-424) developed in collaboration between the OWASP Foundation and Ecma Technical Committee 54 (TC54). The standard is published under a royalty-free patent policy. This JSON schema is the reference implementation and is licensed under the Apache License 2.0.",
   "$defs": {
@@ -27,7 +27,56 @@
           "title": "Reference Identifier",
           "description": "An identifier which can be used to reference the composition elsewhere in the document. Every `refId` shall be unique within the document."
         },
-        "roots": {
+        "kind": {
+          "title": "Kind",
+          "description": "The enumeration the completeness assertion applies to. Either a predefined kind or a custom kind described by name and description.",
+          "oneOf": [
+            {
+              "enum": [
+                "components",
+                "dependencies",
+                "vulnerabilities",
+                "licenses",
+                "certifications"
+              ],
+              "meta:enum": {
+                "components": "The components included in each target: the entries of an inventory statement or of a nested assembly. The assertion does not cascade to the assemblies of nested entries.",
+                "dependencies": "The direct dependencies of each target. The assertion does not cascade to transitive dependencies.",
+                "vulnerabilities": "The vulnerability disclosure for each target.",
+                "licenses": "The licenses that apply to each target. A complete assertion with no licenses on the target states that the target has no licenses.",
+                "certifications": "The certifications held by each target. A complete assertion with no certifications on the target states that the target holds no certifications."
+              }
+            },
+            {
+              "type": "object",
+              "title": "Custom Kind",
+              "description": "A custom completeness kind not represented in the predefined taxonomy.",
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "title": "Name",
+                  "description": "The name of the custom kind."
+                },
+                "description": {
+                  "type": "string",
+                  "title": "Description",
+                  "description": "A description of the custom kind."
+                }
+              }
+            }
+          ]
+        },
+        "aggregate": {
+          "$ref": "#/$defs/aggregateType",
+          "title": "Aggregate",
+          "description": "Specifies an aggregate type that describes how complete the relationship is."
+        },
+        "targets": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cyclonedx.org/schema/2.0/modules/cyclonedx-weakness-2.0.schema.json",
-  "type": "null",
+  "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
   "title": "CycloneDX Weakness Module",
   "$comment": "OWASP CycloneDX is an Ecma International standard (ECMA-424) developed in collaboration between the OWASP Foundation and Ecma Technical Committee 54 (TC54). The standard is published under a royalty-free patent policy. This JSON schema is the reference implementation and is licensed under the Apache License 2.0.",
   "$defs": {
@@ -28,20 +28,18 @@
       "additionalProperties": false,
       "anyOf": [
         {
-          "required": [
-            "name"
-          ]
+          "required": ["name"],
+          "properties": {"name": true}
         },
         {
-          "required": [
-            "identifiers"
-          ]
+          "required": ["identifiers"],
+          "properties": {"identifiers": true}
         }
       ],
       "properties": {
         "refId": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refIdType",
-          "description": "An optional identifier which can be used to reference the weakness elsewhere using a `refId` or bom-link."
+          "description": "An identifier which can be used to reference the weakness elsewhere using a `refId` or bom-link."
         },
         "kind": {
           "title": "Kind",
@@ -49,7 +47,6 @@
           "oneOf": [
             {
               "title": "Pre-Defined Kind",
-              "type": "string",
               "enum": [
                 "flaw",
                 "hazard",
@@ -157,7 +154,6 @@
           "oneOf": [
             {
               "title": "Pre-Defined Scheme",
-              "type": "string",
               "enum": [
                 "cwe",
                 "imdrf-aet",
@@ -207,13 +203,15 @@
           "type": "string",
           "minLength": 1,
           "title": "Scheme Version",
-          "description": "The version or edition of the registry that issued the identifier, for example 4.20 for CWE or 8.0 for HFACS."
+          "description": "The version or edition of the registry that issued the identifier, for example `\"4.20\"` for CWE or `\"8.0\"` for HFACS.",
+          "examples": ["4.20", "8.0"]
         },
         "value": {
           "type": "string",
           "minLength": 1,
           "title": "Value",
-          "description": "The identifier value as issued by the registry, for example CWE-502."
+          "description": "The identifier value as issued by the registry.",
+          "examples": ["CWE-502"]
         }
       },
       "allOf": [
@@ -231,6 +229,7 @@
           "then": {
             "properties": {
               "value": {
+                "type": "string",
                 "pattern": "^CWE-[1-9][0-9]*$"
               }
             }
@@ -254,7 +253,6 @@
           "oneOf": [
             {
               "title": "Pre-Defined Taxonomy",
-              "type": "string",
               "enum": [
                 "nist-sp-1270",
                 "iso-iec-tr-24027",
