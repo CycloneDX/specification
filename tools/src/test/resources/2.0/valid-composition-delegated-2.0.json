@@ -1,0 +1,130 @@
+{
+  "$schema": "https://cyclonedx.org/schema/2.0/cyclonedx-2.0.schema.json",
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69bcf",
+  "version": 1,
+  "inventories": [
+    {
+      "subject": {
+        "refId": "acme-portal",
+        "type": "application",
+        "name": "Acme Portal",
+        "version": "4.0"
+      },
+      "components": [
+        {
+          "refId": "acme-leaf",
+          "type": "library",
+          "name": "acme-leaf",
+          "version": "1.0.0"
+        },
+        {
+          "refId": "acme-bundle",
+          "type": "library",
+          "name": "acme-bundle",
+          "version": "2.0.0",
+          "components": [
+            {
+              "refId": "acme-bundle-core",
+              "type": "library",
+              "name": "acme-bundle-core",
+              "version": "2.0.0"
+            }
+          ]
+        },
+        {
+          "refId": "globex-sdk",
+          "type": "library",
+          "name": "globex-sdk",
+          "version": "7.1.0"
+        },
+        {
+          "refId": "initech-driver",
+          "type": "device-driver",
+          "name": "initech-driver",
+          "version": "3.2"
+        },
+        {
+          "refId": "acme-search",
+          "type": "service",
+          "name": "Acme Search Service"
+        }
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "roots": [
+        "acme-leaf"
+      ],
+      "select": "$.components",
+      "aggregate": "complete"
+    },
+    {
+      "roots": [
+        "acme-bundle"
+      ],
+      "select": "$.components",
+      "aggregate": "complete"
+    },
+    {
+      "roots": [
+        "globex-sdk"
+      ],
+      "select": "$.components",
+      "aggregate": "delegated",
+      "describedIn": [
+        {
+          "type": "bom",
+          "url": "urn:tei:uuid:acme.example:5f1b6c0e-6a2b-4c1e-9d2a-7b3f0c9e1a44",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "roots": [
+        "initech-driver"
+      ],
+      "select": "$.components",
+      "aggregate": "unknown"
+    },
+    {
+      "select": "$.inventories[*].components",
+      "subjects": [
+        "acme-portal"
+      ],
+      "filter": {
+        "expression": "$[?@.type == 'service']"
+      },
+      "aggregate": "delegated",
+      "describedIn": [
+        {
+          "type": "bom",
+          "url": "https://tea.acme.example/collections/acme-portal-services"
+        }
+      ]
+    },
+    {
+      "roots": [
+        "globex-sdk"
+      ],
+      "select": "$",
+      "fields": [
+        "/hashes"
+      ],
+      "aggregate": "delegated",
+      "describedIn": [
+        {
+          "type": "bom",
+          "url": "urn:cdx:3e671687-395b-41f5-a30f-a58921a69b79/1"
+        }
+      ]
+    }
+  ]
+}
