@@ -83,6 +83,18 @@
           "title": "Aggregate",
           "description": "How complete the selected data is."
         },
+        "notAssessedBecause": {
+          "enum": [
+            "out-of-scope",
+            "attempted-failed"
+          ],
+          "meta:enum": {
+            "out-of-scope": "The data is outside the boundary that the producer declared, and was not examined.",
+            "attempted-failed": "The producer attempted to examine the data, but could not read it."
+          },
+          "title": "Not Assessed Because",
+          "description": "Why completeness was not assessed. Used only with `not-assessed`."
+        },
         "describedIn": {
           "type": "array",
           "minItems": 1,
@@ -126,6 +138,16 @@
           },
           "then": {
             "properties": { "aggregate": { "const": "delegated" } }
+          }
+        },
+        {
+          "description": "Requirement: `notAssessedBecause` shall be present only where `aggregate` is `not-assessed`.",
+          "if": {
+            "properties": { "notAssessedBecause": true },
+            "required": ["notAssessedBecause"]
+          },
+          "then": {
+            "properties": { "aggregate": { "const": "not-assessed" } }
           }
         }
       ]
