@@ -201,7 +201,7 @@
       ],
       "variant": [
         {
-          "pattern": "DSA[-{length}][-{hashAlgorithm}]",
+          "pattern": "DSA[-{keyLength}][-{hashAlgorithm}]",
           "primitive": "signature"
         }
       ]
@@ -562,7 +562,7 @@
       ],
       "variant": [
         {
-          "pattern": "CMAC[-{cipherAlgorithm}][-{keyLength}][-{length}]",
+          "pattern": "CMAC[-{cipherAlgorithm}][-{keyLength}][-{tagLength}]",
           "primitive": "mac"
         }
       ]
@@ -799,6 +799,21 @@
       ]
     },
     {
+      "family": "Falcon",
+      "standard": [
+        {
+          "name": "Falcon Specification",
+          "url": "https://falcon-sign.info/falcon.pdf"
+        }
+      ],
+      "variant": [
+        {
+          "pattern": "Falcon-(512|1024)",
+          "primitive": "signature"
+        }
+      ]
+    },
+    {
       "family": "XMSS",
       "standard": [
         {
@@ -867,6 +882,86 @@
       "variant": [
         {
           "pattern": "ML-KEM-(512|768|1024)",
+          "primitive": "kem"
+        }
+      ]
+    },
+    {
+      "family": "HQC",
+      "standard": [
+        {
+          "name": "HQC Specification",
+          "url": "https://pqc-hqc.org/doc/hqc_specifications_v5.1.pdf"
+        }
+      ],
+      "variant": [
+        {
+          "pattern": "HQC-(1|3|5)",
+          "primitive": "kem"
+        }
+      ]
+    },
+    {
+      "family": "FrodoKEM",
+      "standard": [
+        {
+          "name": "ISO/IEC18033-2:2006/Amd2:2026",
+          "url": "https://www.iso.org/standard/86890.html"
+        },
+        {
+          "name": "FrodoKEM Preliminary Standardization Proposal",
+          "url": "https://frodokem.org/files/FrodoKEM_standard_proposal_20250929.pdf"
+        }
+      ],
+      "variant": [
+        {
+          "pattern": "FrodoKEM-(640|976|1344)-(AES|SHAKE)",
+          "primitive": "kem"
+        },
+        {
+          "pattern": "eFrodoKEM-(640|976|1344)-(AES|SHAKE)",
+          "primitive": "kem"
+        }
+      ]
+    },
+    {
+      "family": "Classic-McEliece",
+      "standard": [
+        {
+          "name": "ISO/IEC18033-2:2006/Amd2:2026",
+          "url": "https://www.iso.org/standard/86890.html"
+        },
+        {
+          "name": "Classic McEliece Specification",
+          "url": "https://classic.mceliece.org/mceliece-spec-20221023.pdf"
+        },
+        {
+          "name": "Classic McEliece pc Specification",
+          "url": "https://classic.mceliece.org/mceliece-pc-20221023.pdf"
+        }
+      ],
+      "variant": [
+        {
+          "pattern": "mceliece(348864|460896|6688128|6960119|8192128)[f]",
+          "primitive": "kem"
+        },
+        {
+          "pattern": "mceliece(460896|6688128|6960119|8192128)pc[f]",
+          "primitive": "kem"
+        }
+      ]
+    },
+    {
+      "family": "BIKE",
+      "standard": [
+        {
+          "name": "BIKE Round 4 Submission",
+          "url": "https://csrc.nist.gov/csrc/media/Projects/post-quantum-cryptography/documents/round-4/submissions/BIKE-Round4.zip"
+        }
+      ],
+      "variant": [
+        {
+          "pattern": "BIKE-L(1|3|5)",
           "primitive": "kem"
         }
       ]
@@ -1828,7 +1923,7 @@
       ],
       "variant": [
         {
-          "pattern": "PBES2[-{encryptionAlgorithm}][-{kdf}][-{dkLen}][-{iterations}]",
+          "pattern": "PBES2[-{encryptionAlgorithm}][-{prfFunction}][-{dkLen}][-{iterations}]",
           "primitive": "other"
         }
       ]
