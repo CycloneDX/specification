@@ -5793,6 +5793,27 @@
               }
             }
           }
+        },
+        "ISO_4217": {
+          "title": "ISO 4217",
+          "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+          "$defs": {
+            "alpha-3": {
+              "title": "ISO 4217 alphabetic currency code",
+              "description": "Three-letter [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) alphabetic currency code (for example, `\"EUR\"` for the euro).",
+              "$comment": "The pattern validates only the syntactic format of the code. It does not verify whether the value is an officially assigned ISO 4217 code. Implementations are responsible for validating values against the applicable ISO 4217 code list.",
+              "type": "string",
+              "pattern": "^[A-Z]{3}$",
+              "examples": [
+                "EUR",
+                "USD",
+                "JPY"
+              ]
+            }
+          },
+          "not": {
+            "$comment": "This schema is hollow: it is not referenced and only remains as a container for structures that are still in use. Itself must not be used for validation."
+          }
         }
       },
       "not": {
@@ -16390,9 +16411,8 @@
               "description": "The estimated financial loss, in the units given by currency."
             },
             "currency": {
-              "type": "string",
-              "pattern": "^[A-Z]{3}$",
-              "description": "The currency of the financial values, as an [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) code."
+              "description": "The currency of the financial values, as an [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) code.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/ISO_4217/$defs/alpha-3"
             },
             "affectedUsers": {
               "type": "integer",
