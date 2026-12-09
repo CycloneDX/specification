@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Consumer verdict: expected result",
+  "type": "object",
+  "required": ["description", "composition", "evaluator", "verdict"],
+  "additionalProperties": false,
+  "properties": {
+    "description": { "type": "string" },
+    "composition": { "type": "string", "pattern": "^/compositions/[0-9]+$" },
+    "evaluator": {
+      "type": "object",
+      "required": ["language", "functions"],
+      "additionalProperties": false,
+      "properties": {
+        "language": { "const": "RFC 9535" },
+        "functions": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "budget": {
+          "type": "object",
+          "required": ["filterTests"],
+          "additionalProperties": false,
+          "properties": { "filterTests": { "type": "integer", "minimum": 1 } }
+        }
+      }
+    },
+    "precondition": {
+      "type": "object",
+      "required": ["failure"],
+      "properties": {
+        "failure": { "enum": ["rejected", "unsupported", "limit-reached"] },
+        "function": { "type": "string" },
+        "filterTests": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["evaluated", "aggregate"],
+      "additionalProperties": false,
+      "properties": {
+        "evaluated": { "type": "boolean" },
+        "reason": { "enum": ["rejected", "unsupported", "limit-reached"] },
+        "selection": { "type": "array", "items": { "type": "string", "pattern": "^(/([^/~]|~[01])*)+$" } },
+        "aggregate": {
+          "type": "object",
+          "required": ["value", "assertedBy", "verified"],
+          "additionalProperties": false,
+          "properties": {
+            "value": { "type": "string" },
+            "assertedBy": { "const": "producer" },
+            "verified": { "const": false }
+          }
+        }
+      },
+      "if": { "properties": { "evaluated": { "const": true } } },
+      "then": { "required": ["selection"], "not": { "required": ["reason"] } },
+      "else": { "required": ["reason"], "not": { "required": ["selection"] } }
+    }
+  },
+  "if": { "required": ["precondition"] },
+  "then": { "properties": { "verdict": { "properties": { "evaluated": { "const": false } } } } },
+  "else": { "properties": { "verdict": { "properties": { "evaluated": { "const": true } } } } }
+}
