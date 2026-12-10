@@ -31,7 +31,7 @@
     "serialNumber": {
       "type": "string",
       "title": "BOM Serial Number",
-      "description": "Every BOM generated SHOULD have a unique serial number, even if the contents of the BOM have not changed over time. If specified, the serial number must conform to [RFC 4122](https://www.ietf.org/rfc/rfc4122.html). Use of serial numbers is recommended.",
+      "description": "Every BOM generated SHOULD have a unique serial number, even if the contents of the BOM have not changed over time. If specified, the serial number must conform to UUID in its lowercase string representation, prefixed with the `urn:uuid:` namespace, as defined by [RFC 4122](https://www.ietf.org/rfc/rfc4122.html). Use of serial numbers is recommended.",
       "examples": [
         "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79"
       ],
@@ -5393,7 +5393,6 @@
         "unitSymbol": {
           "title": "Unit Symbol",
           "description": "A predefined unit symbol. The symbols cover time, data size, throughput, compute, energy, carbon dioxide equivalent, and ratio quantities. The unit one, written as `\"1\"`, is used for counts and dimensionless quantities. Where a symbol differs from its UCUM code, the code is noted in its definition.",
-          "type": "string",
           "enum": [
             "ns",
             "us",
@@ -5485,7 +5484,6 @@
               "oneOf": [
                 {
                   "title": "Predefined Unit System",
-                  "type": "string",
                   "enum": [
                     "ucum",
                     "unece-rec20",
@@ -5794,6 +5792,27 @@
                 ]
               }
             }
+          }
+        },
+        "ISO_4217": {
+          "title": "ISO 4217",
+          "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+          "$defs": {
+            "alpha-3": {
+              "title": "ISO 4217 alphabetic currency code",
+              "description": "Three-letter [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) alphabetic currency code (for example, `\"EUR\"` for the euro).",
+              "$comment": "The pattern validates only the syntactic format of the code. It does not verify whether the value is an officially assigned ISO 4217 code. Implementations are responsible for validating values against the applicable ISO 4217 code list.",
+              "type": "string",
+              "pattern": "^[A-Z]{3}$",
+              "examples": [
+                "EUR",
+                "USD",
+                "JPY"
+              ]
+            }
+          },
+          "not": {
+            "$comment": "This schema is hollow: it is not referenced and only remains as a container for structures that are still in use. Itself must not be used for validation."
           }
         }
       },
@@ -7071,7 +7090,6 @@
           "oneOf": [
             {
               "title": "Predefined Activity",
-              "type": "string",
               "enum": [
                 "design",
                 "data-collection",
@@ -7197,7 +7215,6 @@
           "oneOf": [
             {
               "title": "Predefined Energy Source",
-              "type": "string",
               "enum": [
                 "coal",
                 "oil",
@@ -7340,7 +7357,6 @@
               "description": "The enumeration the completeness assertion applies to. Either a predefined kind or a custom kind described by name and description.",
               "oneOf": [
                 {
-                  "type": "string",
                   "enum": [
                     "components",
                     "dependencies",
@@ -8003,7 +8019,7 @@
                 "fingerprint": {
                   "$ref": "#/$defs/cyclonedx-cryptography-2.0/$defs/fingerprint",
                   "title": "Certificate Fingerprint",
-                  "description": "The fingerprint is a cryptographic hash of the certificate excluding it's signature."
+                  "description": "The fingerprint (also known as a thumbprint) is a cryptographic hash of the complete encoded certificate, including its signature. For X.509 certificates ([RFC 5280](https://www.rfc-editor.org/info/rfc5280/)), it is computed over the DER encoding ([ITU-T X.690](https://www.itu.int/rec/T-REC-X.690)) of the certificate, as for the `x5t` and `x5t#S256` thumbprints defined in [RFC 7515](https://www.rfc-editor.org/info/rfc7515/). It is not computed over a text encoding such as PEM ([RFC 7468](https://www.rfc-editor.org/info/rfc7468/))."
                 },
                 "certificateState": {
                   "type": "array",
@@ -8618,6 +8634,7 @@
             "decrypt",
             "digest",
             "tag",
+            "tagver",
             "keyderive",
             "sign",
             "verify",
@@ -8639,6 +8656,7 @@
             "decrypt": "Transforms ciphertext into plaintext.",
             "digest": "Computes a hash value from input data.",
             "tag": "Generates an authentication tag for data integrity.",
+            "tagver": "Uses a key to check a supplied authentication tag against the data it covers.",
             "keyderive": "Derives keys from another key or shared secret.",
             "sign": "Creates a digital signature using a private key.",
             "verify": "Verifies a digital signature using a public key.",
@@ -8706,17 +8724,18 @@
         "relatedCryptographicAsset": {
           "type": "object",
           "title": "Related Cryptographic Asset",
-          "description": "A cryptographic assets related to this component.",
+          "description": "A cryptographic asset related to this component.",
           "additionalProperties": false,
           "properties": {
             "type": {
               "type": "string",
               "title": "Type",
-              "description": "Specifies the mechanism by which the cryptographic asset is secured by.",
+              "description": "The kind of referenced cryptographic asset, such as an algorithm, certificate, public key, or private key.",
               "examples": [
-                "publicKey",
-                "privateKey",
-                "algorithm"
+                "public-key",
+                "private-key",
+                "algorithm",
+                "certificate"
               ]
             },
             "ref": {
@@ -11990,14 +12009,17 @@
       "$defs": {
         "timestamp": {
           "title": "Timestamp",
-          "description": "An RFC 3339 timestamp in the UTC+0 time zone. Must use the `\"Z\"` suffix. Sub-second precision, when present, MUST be exactly three digits (millisecond precision). If no sub-second digits are included, the decimal point MUST NOT be present. Matches the pattern: `yyyy-mm-ddThh:mm:ss[.sss]Z`.",
+          "description": "An RFC 3339 timestamp in the UTC+0 time zone. Must use the `\"Z\"` suffix. If no sub-second digits are included, the decimal point MUST NOT be present. Matches the pattern: `yyyy-mm-ddThh:mm:ss[.s+]Z`.",
           "$comment": "Normative source: ITU-T X.590 clause 6.1",
           "type": "string",
           "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?Z$",
           "examples": [
             "2023-10-29T13:56:08Z",
+            "2023-10-29T13:56:08.1Z",
+            "2023-10-29T13:56:08.12Z",
             "2023-10-29T13:56:08.000Z",
-            "2023-11-15T08:30:00.123Z"
+            "2023-11-15T08:30:00.1234Z",
+            "2023-11-15T08:30:00.123456789Z"
           ],
           "$defs": {
             "withMilliseconds": {
@@ -16389,9 +16411,8 @@
               "description": "The estimated financial loss, in the units given by currency."
             },
             "currency": {
-              "type": "string",
-              "pattern": "^[A-Z]{3}$",
-              "description": "The currency of the financial values, as an [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) code."
+              "description": "The currency of the financial values, as an [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) code.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/ISO_4217/$defs/alpha-3"
             },
             "affectedUsers": {
               "type": "integer",
@@ -20091,7 +20112,6 @@
               "oneOf": [
                 {
                   "title": "Pre-Defined Kind",
-                  "type": "string",
                   "enum": [
                     "flaw",
                     "hazard",
@@ -20199,7 +20219,6 @@
               "oneOf": [
                 {
                   "title": "Pre-Defined Scheme",
-                  "type": "string",
                   "enum": [
                     "cwe",
                     "imdrf-aet",
@@ -20304,7 +20323,6 @@
               "oneOf": [
                 {
                   "title": "Pre-Defined Taxonomy",
-                  "type": "string",
                   "enum": [
                     "nist-sp-1270",
                     "iso-iec-tr-24027",
