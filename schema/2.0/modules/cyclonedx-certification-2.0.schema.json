@@ -59,10 +59,19 @@
           "description": "Description of the activities, facilities, products, services, or operations covered by the certification."
         },
         "jurisdiction": {
-          "type": "string",
           "title": "Jurisdiction",
-          "description": "ISO 3166-1 alpha-2 country code, ISO 3166-2 subdivision, or supranational identifier such as `\"EU\"`, where the certification applies.",
-          "examples": [ "US", "EU", "GB", "AU", "US-CA" ]
+          "description": "[ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-1 alpha-2 country code, or [ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-2 country subdivision code, or supranational identifier such as `\"EU\"`, where the certification applies.",
+          "$comment": "The supranational-identifier branch accepts every value the ISO 3166 branch accepts, so the ISO 3166 branch adds no validation constraint. It is listed for documentation and tooling purposes only, to signal the preferred value format.",
+          "anyOf": [
+            { "$ref": "cyclonedx-common-2.0.schema.json#/$defs/countryOrCountrySubdivision" },
+            {
+              "type": "string",
+              "title": "Supranational identifier",
+              "description": "Supranational identifier such as `\"EU\"` for European Union.",
+              "minLength": 1,
+              "examples": [ "EU" ]
+            }
+          ]
         },
         "level": {
           "type": "string",
