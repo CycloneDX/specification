@@ -21,40 +21,7 @@
       "additionalProperties": false,
       "properties": {
         "type": {
-          "enum": [
-            "application",
-            "framework",
-            "library",
-            "container",
-            "platform",
-            "operating-system",
-            "device",
-            "device-driver",
-            "firmware",
-            "file",
-            "machine-learning-model",
-            "data",
-            "cryptographic-asset",
-            "material",
-            "service"
-          ],
-          "meta:enum": {
-            "application": "A software application. Refer to <https://en.wikipedia.org/wiki/Application_software> for information about applications.",
-            "framework": "A software framework. Refer to <https://en.wikipedia.org/wiki/Software_framework> for information on how frameworks vary slightly from libraries.",
-            "library": "A software library. Refer to <https://en.wikipedia.org/wiki/Library_(computing)> for information about libraries. All third-party and open source reusable components will likely be a library. If the library also has key features of a framework, then it should be classified as a framework. If not, or is unknown, then specifying library is recommended.",
-            "container": "A packaging and/or runtime format, not specific to any particular technology, which isolates software inside the container from software outside of a container through virtualization technology. Refer to <https://en.wikipedia.org/wiki/OS-level_virtualization>.",
-            "platform": "A runtime environment that interprets or executes software. This may include runtimes such as those that execute bytecode, just-in-time compilers, interpreters, or low-code/no-code application platforms.",
-            "operating-system": "A software operating system without regard to deployment model (i.e. installed on physical hardware, virtual machine, image, etc) Refer to <https://en.wikipedia.org/wiki/Operating_system>.",
-            "device": "A hardware device such as a processor or chip-set. A hardware device containing firmware SHOULD include a component for the physical hardware itself and another component with `type=\"firmware\"` or `type=\"operating-system\"` (whichever is relevant), describing information about the software running on the device. See also the list of [known device properties](https://github.com/CycloneDX/cyclonedx-property-taxonomy/blob/main/cdx/device.md).",
-            "device-driver": "A special type of software that operates or controls a particular type of device. Refer to <https://en.wikipedia.org/wiki/Device_driver>.",
-            "firmware": "A special type of software that provides low-level control over a device's hardware. Refer to <https://en.wikipedia.org/wiki/Firmware>.",
-            "file": "A computer file. Refer to <https://en.wikipedia.org/wiki/Computer_file> for information about files.",
-            "machine-learning-model": "A model based on training data that can make predictions or decisions without being explicitly programmed to do so.",
-            "data": "A collection of discrete values that convey information.",
-            "cryptographic-asset": "A cryptographic asset including algorithms, protocols, certificates, keys, tokens, and secrets.",
-            "material": "A physical substance in raw or processed form that is used to make, maintain, or repair an item, such as a metal, alloy, polymer, chemical, or other matter. Materials are commonly tracked for sourcing, provenance, and regulatory compliance. A finished physical item should be classified with `type=\"device\"` instead.",
-            "service": "A service, including microservices, function-as-a-service, and other types of network or intra-process services. Service-specific attributes, endpoints and the data profiles characterizing the data the service handles, apply exclusively to this component type."
-          },
+          "$ref": "#/$defs/componentType",
           "title": "Component Type",
           "description": "Specifies the type of component. For software components, classify as application if no more specific appropriate classification is available or cannot be determined for the component.",
           "examples": ["library"]
@@ -111,16 +78,7 @@
           "description": "Specifies a description for the component."
         },
         "scope": {
-          "enum": [
-            "required",
-            "optional",
-            "excluded"
-          ],
-          "meta:enum": {
-            "required": "The component is required for runtime",
-            "optional": "The component is optional at runtime. Optional components are components that are not capable of being called due to them not being installed or otherwise accessible by any means. Components that are installed but due to configuration or other restrictions are prohibited from being called must be scoped as `\"required\"`.",
-            "excluded": "Components that are excluded provide the ability to document component usage for test and other non-runtime purposes. Excluded components are not reachable within a call graph at runtime."
-          },
+          "$ref": "#/$defs/componentScope",
           "title": "Component Scope",
           "description": "Specifies the scope of the component. If scope is not specified, `\"required\"` scope SHOULD be assumed by the consumer of the BOM.",
           "default": "required"
@@ -411,6 +369,58 @@
           }
         }
       ]
+    },
+    "componentType": {
+      "title": "Component Type Enumeration",
+      "description": "The types of component.",
+      "enum": [
+        "application",
+        "framework",
+        "library",
+        "container",
+        "platform",
+        "operating-system",
+        "device",
+        "device-driver",
+        "firmware",
+        "file",
+        "machine-learning-model",
+        "data",
+        "cryptographic-asset",
+        "material",
+        "service"
+      ],
+      "meta:enum": {
+        "application": "A software application. Refer to <https://en.wikipedia.org/wiki/Application_software> for information about applications.",
+        "framework": "A software framework. Refer to <https://en.wikipedia.org/wiki/Software_framework> for information on how frameworks vary slightly from libraries.",
+        "library": "A software library. Refer to <https://en.wikipedia.org/wiki/Library_(computing)> for information about libraries. All third-party and open source reusable components will likely be a library. If the library also has key features of a framework, then it should be classified as a framework. If not, or is unknown, then specifying library is recommended.",
+        "container": "A packaging and/or runtime format, not specific to any particular technology, which isolates software inside the container from software outside of a container through virtualization technology. Refer to <https://en.wikipedia.org/wiki/OS-level_virtualization>.",
+        "platform": "A runtime environment that interprets or executes software. This may include runtimes such as those that execute bytecode, just-in-time compilers, interpreters, or low-code/no-code application platforms.",
+        "operating-system": "A software operating system without regard to deployment model (i.e. installed on physical hardware, virtual machine, image, etc) Refer to <https://en.wikipedia.org/wiki/Operating_system>.",
+        "device": "A hardware device such as a processor or chip-set. A hardware device containing firmware SHOULD include a component for the physical hardware itself and another component with `type=\"firmware\"` or `type=\"operating-system\"` (whichever is relevant), describing information about the software running on the device. See also the list of [known device properties](https://github.com/CycloneDX/cyclonedx-property-taxonomy/blob/main/cdx/device.md).",
+        "device-driver": "A special type of software that operates or controls a particular type of device. Refer to <https://en.wikipedia.org/wiki/Device_driver>.",
+        "firmware": "A special type of software that provides low-level control over a device's hardware. Refer to <https://en.wikipedia.org/wiki/Firmware>.",
+        "file": "A computer file. Refer to <https://en.wikipedia.org/wiki/Computer_file> for information about files.",
+        "machine-learning-model": "A model based on training data that can make predictions or decisions without being explicitly programmed to do so.",
+        "data": "A collection of discrete values that convey information.",
+        "cryptographic-asset": "A cryptographic asset including algorithms, protocols, certificates, keys, tokens, and secrets.",
+        "material": "A physical substance in raw or processed form that is used to make, maintain, or repair an item, such as a metal, alloy, polymer, chemical, or other matter. Materials are commonly tracked for sourcing, provenance, and regulatory compliance. A finished physical item should be classified with `type=\"device\"` instead.",
+        "service": "A service, including microservices, function-as-a-service, and other types of network or intra-process services. Service-specific attributes, endpoints and the data profiles characterizing the data the service handles, apply exclusively to this component type."
+      }
+    },
+    "componentScope": {
+      "title": "Component Scope Enumeration",
+      "description": "The scopes of a component.",
+      "enum": [
+        "required",
+        "optional",
+        "excluded"
+      ],
+      "meta:enum": {
+        "required": "The component is required for runtime",
+        "optional": "The component is optional at runtime. Optional components are components that are not capable of being called due to them not being installed or otherwise accessible by any means. Components that are installed but due to configuration or other restrictions are prohibited from being called must be scoped as `\"required\"`.",
+        "excluded": "Components that are excluded provide the ability to document component usage for test and other non-runtime purposes. Excluded components are not reachable within a call graph at runtime."
+      }
     },
     "componentEntry": {
       "title": "Component Entry",
@@ -1048,7 +1058,7 @@
     "inventory": {
       "type": "object",
       "title": "Inventory",
-      "description": "The declared inventory of one subject: the entries included in the subject. The completeness of the list is asserted through compositions.",
+      "description": "The declared inventory of one subject: the entries included in the subject. The completeness of the list is asserted through compositions. Subject link: `subject`.",
       "required": [
         "subject",
         "components"

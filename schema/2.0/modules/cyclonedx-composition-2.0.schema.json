@@ -10,16 +10,15 @@
       "items": {"$ref": "#/$defs/composition"},
       "uniqueItems": true,
       "title": "Compositions",
-      "description": "Completeness assertions for enumerations in the document, such as the components of a subject, the dependencies of a component, or the vulnerability disclosure for a subject."
+      "description": "Assertions of how complete the data is. Each composition asserts whether a list or named fields hold all their values. This allows a consumer to distinguish data that does not exist from data that was not examined or included. Where no composition covers a list or a field, its completeness is not specified, and the absence of an item or value shall not be read as evidence that none exists."
     },
     "composition": {
       "type": "object",
       "title": "Composition",
-      "description": "A completeness assertion: for each target, the enumeration named by `kind` is as complete as `aggregate` states.",
+      "description": "An assertion of how complete one set of data is. `select` identifies the data, and `aggregate` states its completeness. Without `fields`, the composition asserts whether each selected array holds all of its items. With `fields`, it asserts whether the named fields of each selected object hold all of their values. Compositions shall not overlap: two compositions without `fields` shall not cover the same array, and two compositions with `fields` shall not cover the same value of the same object. A composition whose `roots` name an object and whose `select` is `$` is the one exception, and takes precedence for that object.",
       "required": [
-        "kind",
-        "aggregate",
-        "targets"
+        "select",
+        "aggregate"
       ],
       "additionalProperties": false,
       "properties": {
@@ -28,56 +27,7 @@
           "title": "Reference Identifier",
           "description": "An identifier which can be used to reference the composition elsewhere in the document. Every `refId` shall be unique within the document."
         },
-        "kind": {
-          "title": "Kind",
-          "description": "The enumeration the completeness assertion applies to. Either a predefined kind or a custom kind described by name and description.",
-          "oneOf": [
-            {
-              "enum": [
-                "components",
-                "dependencies",
-                "vulnerabilities",
-                "licenses",
-                "certifications"
-              ],
-              "meta:enum": {
-                "components": "The components included in each target: the entries of an inventory statement or of a nested assembly. The assertion does not cascade to the assemblies of nested entries.",
-                "dependencies": "The direct dependencies of each target. The assertion does not cascade to transitive dependencies.",
-                "vulnerabilities": "The vulnerability disclosure for each target.",
-                "licenses": "The licenses that apply to each target. A complete assertion with no licenses on the target states that the target has no licenses.",
-                "certifications": "The certifications held by each target. A complete assertion with no certifications on the target states that the target holds no certifications."
-              }
-            },
-            {
-              "type": "object",
-              "title": "Custom Kind",
-              "description": "A custom completeness kind not represented in the predefined taxonomy.",
-              "required": [
-                "name"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "minLength": 1,
-                  "title": "Name",
-                  "description": "The name of the custom kind."
-                },
-                "description": {
-                  "type": "string",
-                  "title": "Description",
-                  "description": "A description of the custom kind."
-                }
-              }
-            }
-          ]
-        },
-        "aggregate": {
-          "$ref": "#/$defs/aggregateType",
-          "title": "Aggregate",
-          "description": "Specifies an aggregate type that describes how complete the relationship is."
-        },
-        "targets": {
+        "roots": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
@@ -92,40 +42,150 @@
               }
             ]
           },
-          "title": "Targets",
-          "description": "References using bom-link or `refId` to the objects whose enumeration the assertion describes. The document itself may be a target, referenced by a BOM-Link document reference."
+          "title": "Roots",
+          "description": "References using bom-link or `refId` to the objects or documents that the composition starts from. In `select`, `$` stands for each of them. This allows an assertion about one object, such as a single component, or about data in another document. Without `roots`, `$` is the root of the document or payload that contains the composition."
+        },
+        "select": {
+          "type": "string",
+          "pattern": "^\\$(?:\\.\\.?[A-Za-z_][A-Za-z0-9_]*(?:(?:\\[\\*\\])?\\.\\.?[A-Za-z_][A-Za-z0-9_]*)*)?$",
+          "title": "Select",
+          "description": "A [JSONPath](https://datatracker.ietf.org/doc/html/rfc9535) query that identifies the data the composition covers. Without `fields`, it shall select arrays, and the composition covers their items. With `fields`, it selects objects, and each item of a selected array counts as one of those objects. The query uses a subset of JSONPath. It starts with `$`, followed by property names, each preceded by `.` for a direct property or `..` for a property at any depth. Between two property names, `[*]` steps into every item of an array. Filters and indexes are not permitted. References are resolved to the objects they identify, including the `refId` strings in `dependsOn` and `provides`, and each object counts once. Where the last property name is absent from an object, it counts as an empty array, so `complete` asserts that there are no items.",
+          "examples": ["$.inventories[*].components", "$..components", "$.vulnerabilities"]
+        },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "cyclonedx-common-2.0.schema.json#/$defs/elementLink"
+          },
+          "title": "Subjects",
+          "description": "References using bom-link or `refId` to the objects that the assertion is about. Only objects that reference a listed subject are included. Where `select` contains `[*]`, the reference is checked on the objects that the last `[*]` steps into. A reference to a part of a subject does not match."
+        },
+        "filter": {
+          "$ref": "#/$defs/compositionFilter"
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/compositionLocator",
+            "title": "Field",
+            "description": "A JSON Pointer or JSONPath query to one field in each selected object."
+          },
+          "title": "Fields",
+          "description": "The fields of each selected object whose values the assertion is about. When present, the assertion is about those values, not about which items a list holds.",
+          "examples": [["/hashes", "/licenses", "$.parties[?@.roles[?@.role == 'supplier']]"]]
+        },
+        "aggregate": {
+          "$ref": "#/$defs/aggregateType",
+          "title": "Aggregate",
+          "description": "How complete the selected data is."
+        },
+        "describedIn": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "cyclonedx-common-2.0.schema.json#/$defs/externalReference"
+          },
+          "title": "Described In",
+          "description": "References to the documents that state how complete the selected data is, such as BOM-Links, Transparency Exchange Identifiers (TEIs), or URLs. Used only with `delegated`."
         },
         "signatures": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/signatures"
         }
-      }
+      },
+      "allOf": [
+        {
+          "description": "Requirement: without `fields`, `select` shall not be `$`.",
+          "if": {
+            "properties": { "fields": false }
+          },
+          "then": {
+            "properties": { "select": { "not": { "const": "$" } } }
+          }
+        },
+        {
+          "description": "Requirement: where `aggregate` is `delegated`, `describedIn` shall be present.",
+          "if": {
+            "properties": { "aggregate": { "const": "delegated" } },
+            "required": ["aggregate"]
+          },
+          "then": {
+            "properties": { "describedIn": true },
+            "required": ["describedIn"]
+          }
+        },
+        {
+          "description": "Requirement: `describedIn` shall be present only where `aggregate` is `delegated`.",
+          "if": {
+            "properties": { "describedIn": true },
+            "required": ["describedIn"]
+          },
+          "then": {
+            "properties": { "aggregate": { "const": "delegated" } }
+          }
+        }
+      ]
     },
     "aggregateType": {
-      "default": "not-specified",
+      "description": "How complete a list or set of field values is.",
       "enum": [
         "complete",
         "incomplete",
-        "incomplete-first-party-only",
-        "incomplete-first-party-proprietary-only",
-        "incomplete-first-party-opensource-only",
-        "incomplete-third-party-only",
-        "incomplete-third-party-proprietary-only",
-        "incomplete-third-party-opensource-only",
         "unknown",
+        "not-assessed",
+        "redacted",
+        "delegated",
         "not-specified"
       ],
       "meta:enum": {
-        "complete": "The enumeration is complete. No additional items are known to exist.",
-        "incomplete": "The enumeration is incomplete. Additional items are known or expected to exist.",
-        "incomplete-first-party-only": "The enumeration is incomplete. Only first-party items are represented.",
-        "incomplete-first-party-proprietary-only": "The enumeration is incomplete. Only first-party items are represented, limited specifically to those that are proprietary.",
-        "incomplete-first-party-opensource-only": "The enumeration is incomplete. Only first-party items are represented, limited specifically to those that are open source.",
-        "incomplete-third-party-only": "The enumeration is incomplete. Only third-party items are represented.",
-        "incomplete-third-party-proprietary-only": "The enumeration is incomplete. Only third-party items are represented, limited specifically to those that are proprietary.",
-        "incomplete-third-party-opensource-only": "The enumeration is incomplete. Only third-party items are represented, limited specifically to those that are open source.",
-        "unknown": "The enumeration may be complete or incomplete. This usually signifies a best-effort attempt whose completeness is inconclusive.",
-        "not-specified": "The completeness is not specified."
+        "complete": "All items or values are present. None are known to exist beyond those given.",
+        "incomplete": "Not all items or values are present. More are known or expected to exist.",
+        "unknown": "Completeness was assessed but could not be determined.",
+        "not-assessed": "Completeness was not assessed. A missing item or value does not mean it does not exist.",
+        "redacted": "Completeness was assessed, but some or all items or values are withheld. A missing item or value does not mean it does not exist. Recipients should request withheld information through the security contact that the document declares.",
+        "delegated": "Completeness is stated in the documents that `describedIn` references. It does not mean that the list or values are complete or empty.",
+        "not-specified": "Completeness is not stated. This is the same as having no composition."
       }
+    },
+    "compositionFilter": {
+      "type": "object",
+      "title": "Filter",
+      "description": "Limits the assertion to the items that match every criterion present.",
+      "$comment": "Typed criteria for common cases may be added as further properties. Because an item is described only where it matches every criterion present, such additions do not change the meaning of existing filters.",
+      "minProperties": 1,
+      "unevaluatedProperties": false,
+      "properties": {
+        "expression": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\$",
+          "title": "Expression",
+          "description": "A [JSONPath](https://datatracker.ietf.org/doc/html/rfc9535) query that selects the items to include, run against an array of those items. References are resolved before the query runs, and a reference that cannot be resolved stays as written. Absent properties have no default values.",
+          "examples": ["$[?@.type == 'library' || @.type == 'framework']", "$[?@.ratings[?@.source.name == 'NVD' && (@.severity == 'critical' || @.severity == 'high')]]"]
+        }
+      }
+    },
+    "compositionLocator": {
+      "title": "Composition Locator",
+      "description": "A JSON Pointer or JSONPath query to a field.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(/([^/~]|~[01])*)+$",
+          "title": "Pointer",
+          "description": "A [JSON Pointer](https://datatracker.ietf.org/doc/html/rfc6901) to one field. It shall not be empty."
+        },
+        {
+          "type": "string",
+          "pattern": "^\\$",
+          "title": "Query",
+          "description": "A [JSONPath](https://datatracker.ietf.org/doc/html/rfc9535) query to one or more fields, for when a pointer cannot express the location. References are resolved before the query runs, and a reference that cannot be resolved stays as written."
+        }
+      ]
     }
   }
 }
