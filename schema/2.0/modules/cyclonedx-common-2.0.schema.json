@@ -456,7 +456,7 @@
     "origin": {
       "type": "object",
       "title": "Origin",
-      "description": "Describes the geographic origin of the subject (for example, a component or party), expressed as a distribution across one or more countries or subdivisions, calculated on a stated basis. An origin may be scoped to a lifecycle or transformation stage, enabling stage-specific provenance such as distinguishing where a material was mined from where it was melted.",
+      "description": "Describes the geographic origin of the subject (for example, a component or party), expressed as a distribution across one or more countries or country subdivisions, calculated on a stated basis. An origin may be scoped to a lifecycle or transformation stage, enabling stage-specific provenance such as distinguishing where a material was mined from where it was melted.",
       "additionalProperties": false,
       "required": [ "basis", "distribution" ],
       "properties": {
@@ -558,8 +558,8 @@
       "properties": {
         "isoCode": {
           "title": "ISO Code",
-          "description": "The country or subdivision of origin, expressed as an [ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-1 alpha-2 country code (for example, `\"CA\"` for Canada) or an [ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-2 subdivision code (for example, `\"US-CA\"` for California, United States).",
-          "$ref": "#/$defs/countryOrSubdivision"
+          "description": "The country or country subdivision of origin, expressed as an [ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-1 alpha-2 country code (for example, `\"CA\"` for Canada) or an [ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-2 country subdivision code (for example, `\"US-CA\"` for California, United States).",
+          "$ref": "#/$defs/countryOrCountrySubdivision"
         },
         "value": {
           "type": "number",
@@ -1428,13 +1428,13 @@
         }
       }
     },
-    "countryOrSubdivision": {
+    "countryOrCountrySubdivision": {
       "title": "Country code or subdivision per ISO 3166",
       "description": "Country or subdivision, expressed as an [ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-1 alpha-2 country code (for example, `\"CA\"` for Canada) or an [ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-2 subdivision code (for example, `\"US-CA\"` for California, United States).",
       "examples": [ "CA", "US-CA" ],
       "anyOf": [
         { "$ref": "#/$defs/ISO_3166/$defs/alpha-2" },
-        { "$ref": "#/$defs/ISO_3166/$defs/subdivision" }
+        { "$ref": "#/$defs/ISO_3166/$defs/countrySubdivisionCode" }
       ]
     },
     "ISO_3166": {
@@ -1458,10 +1458,10 @@
           "pattern": "^[A-Z]{2}$",
           "examples": [ "CA", "DE", "US" ]
         },
-        "subdivision": {
-          "title": " ISO 3166-2 subdivision code",
-          "description": "An [ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-2 subdivision code (for example, `\"US-CA\"` for California, United States).",
-          "$comment": "The pattern validates only the syntactic format of the code. It does not verify whether the value is an officially assigned ISO 3166-2 subdivision code. Implementations are responsible for validating values against the applicable ISO 3166-2 code list.",
+        "countrySubdivisionCode": {
+          "title": " ISO 3166-2 country subdivision code",
+          "description": "An [ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-2 country subdivision code (for example, `\"US-CA\"` for California, United States).",
+          "$comment": "The pattern validates only the syntactic format of the code. It does not verify whether the value is an officially assigned ISO 3166-2 country subdivision code. Implementations are responsible for validating values against the applicable ISO 3166-2 code list.",
           "type": "string",
           "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$",
           "examples": [ "US-CA", "DE-BY" ]
