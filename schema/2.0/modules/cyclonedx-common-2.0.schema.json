@@ -597,6 +597,21 @@
       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
       "description": "An RFC 3339-compliant UTC timestamp using Zulu time (i.e., ending with `\"Z\"`). The format shall be `YYYY-MM-DDTHH:MM:SSZ` or include optional fractional seconds, e.g., `YYYY-MM-DDTHH:MM:SS.sssZ`. Offsets such as `\"+00:00\"` are not allowed."
     },
+    "duration": {
+      "type": "string",
+      "title": "Duration",
+      "$comment": "The pattern only checks the leading designator on purpose. ISO 8601 already defines the full duration syntax, and repeating it as a complex regex here would duplicate the standard. Producers and consumers are expected to follow ISO 8601 in full.",
+      "pattern": "^P",
+      "minLength": 3,
+      "description": "[ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) duration.",
+      "examples": [
+        "P1Y",
+        "P3M",
+        "P2W",
+        "P1DT12H",
+        "PT30M"
+      ]
+    },
     "ordinalVersion": {
       "title": "Ordinal Version",
       "description": "An ordinal version is a dot-delimited, purely numeric identifier where each segment represents an ordered level in the hierarchy. The segments have no prescribed meaning beyond numeric ordering, allowing straightforward comparison and sorting.",
@@ -961,7 +976,6 @@
     "unitSymbol": {
       "title": "Unit Symbol",
       "description": "A predefined unit symbol. The symbols cover time, data size, throughput, compute, energy, carbon dioxide equivalent, and ratio quantities. The unit one, written as `\"1\"`, is used for counts and dimensionless quantities. Where a symbol differs from its UCUM code, the code is noted in its definition.",
-      "type": "string",
       "enum": [
         "ns",
         "us",
@@ -1051,7 +1065,6 @@
           "oneOf": [
             {
               "title": "Predefined Unit System",
-              "type": "string",
               "enum": ["ucum", "unece-rec20", "qudt"],
               "meta:enum": {
                 "ucum": "The [Unified Code for Units of Measure](https://ucum.org/), whose codes are case-sensitive strings such as kg, By, or {token}/s.",
@@ -1299,6 +1312,21 @@
               {"$ref": "#/$defs/graphicReference"}
             ]
           }
+        }
+      }
+    },
+    "ISO_4217": {
+      "title": "ISO 4217",
+      "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+      "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
+      "$defs": {
+        "alpha-3": {
+          "title": "ISO 4217 alphabetic currency code",
+          "description": "Three-letter [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) alphabetic currency code (for example, `\"EUR\"` for the euro).",
+          "$comment": "The pattern validates only the syntactic format of the code. It does not verify whether the value is an officially assigned ISO 4217 code. Implementations are responsible for validating values against the applicable ISO 4217 code list.",
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "examples": [ "EUR", "USD", "JPY" ]
         }
       }
     }
