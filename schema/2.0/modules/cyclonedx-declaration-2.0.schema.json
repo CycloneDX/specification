@@ -316,36 +316,31 @@
                 "type": "object",
                 "title": "Signatory",
                 "additionalProperties": false,
-                "oneOf": [
+                "required": ["signatory"],
+                "anyOf": [
                   {
                     "properties": { "signatures": true },
                     "required": ["signatures"]
                   },
                   {
-                    "properties": { "externalReference": true, "organization": true },
-                    "required": ["externalReference", "organization"]
+                    "properties": { "externalReference": true },
+                    "required": ["externalReference"]
                   }
                 ],
                 "properties": {
-                  "name": {
-                    "type": "string",
-                    "title": "Name",
-                    "description": "The signatory's name."
-                  },
-                  "role": {
-                    "type": "string",
-                    "title": "Role",
-                    "description": "The signatory's role within an organization."
+                  "signatory": {
+                    "title": "Signatory",
+                    "description": "The individual that signs.",
+                    "$ref": "cyclonedx-party-2.0.schema.json#/$defs/party"
                   },
                   "signatures": {
+                    "title": "Signature",
+                    "description": "The individual's signature.",
                     "$ref": "cyclonedx-common-2.0.schema.json#/$defs/signatures"
                   },
-                  "organization": {
-                    "$ref": "cyclonedx-party-2.0.schema.json#/$defs/partyChoice",
-                    "title": "Organization",
-                    "description": "The signatory's organization."
-                  },
                   "externalReference": {
+                    "title": "URL to the individual's signature.",
+                    "description": "The URL of a signature. Should have `type=\"electronic-signature\"`.",
                     "$ref": "cyclonedx-common-2.0.schema.json#/$defs/externalReference"
                   }
                 }

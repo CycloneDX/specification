@@ -509,10 +509,30 @@
           "$ref": "#/$defs/postalAddress",
           "title": "Address"
         },
-        "affiliation": {
-          "$ref": "cyclonedx-common-2.0.schema.json#/$defs/elementLink",
-          "title": "Affiliation",
-          "description": "Reference using bom-link or `refId` to an organization party with which the person is affiliated."
+        "affiliations": {
+          "title": "Affiliations",
+          "description": "The organization parties with which the person is affiliated.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "title": "Affiliation",
+            "description": "An organization party with which the person is affiliated.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [ "organization" ],
+            "properties": {
+              "role": {
+                "type": "string",
+                "title": "Role",
+                "description": "The role within the organization."
+              },
+              "organization": {
+                "$ref": "#/$defs/partyChoice",
+                "title": "Organization",
+                "description": "The organization."
+              }
+            }
+          }
         }
       }
     },
