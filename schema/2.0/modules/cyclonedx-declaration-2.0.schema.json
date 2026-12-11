@@ -18,23 +18,16 @@
           "items": {
             "type": "object",
             "title": "Assessor",
-            "description": "The assessor who evaluates claims and determines conformance to requirements and confidence in that assessment.",
+            "description": "The assessor who evaluates claims and determines conformance to requirements and confidence in that assessment. The party's `roles` should include `\"assessor\"` or `\"auditor\".",
             "additionalProperties": false,
             "properties": {
-              "refId": {
-                "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refIdType",
-                "title": "Reference Identifier",
-                "description": "An identifier which can be used to reference the object elsewhere in the document. Every `refId` shall be unique within the document."
+              "actor": {
+                "$ref": "cyclonedx-party-2.0.schema.json#/$defs/partyChoice"
               },
               "thirdParty": {
                 "type": "boolean",
                 "title": "Third Party",
                 "description": "The boolean indicating if the assessor is outside the organization generating claims. A value of `false` indicates a self assessor."
-              },
-              "organization": {
-                "$ref": "cyclonedx-common-2.0.schema.json#/$defs/organizationalEntity",
-                "title": "Organization",
-                "description": "The entity issuing the assessment."
               }
             }
           }
@@ -54,9 +47,9 @@
                 "description": "The short description explaining the main points of the attestation."
               },
               "assessor": {
-                "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refLinkType",
+                "$ref": "cyclonedx-party-2.0.schema.json#/$defs/partyChoice",
                 "title": "Assessor",
-                "description": "The `refId` to the assessor asserting the attestation."
+                "description": "The to the assessor asserting the attestation. The party's `roles` should include `\"assessor\"` or `\"auditor\"`."
               },
               "map": {
                 "type": "array",
@@ -269,14 +262,14 @@
                 "description": "The date and time (timestamp) when the evidence is no longer valid."
               },
               "author": {
-                "$ref": "cyclonedx-common-2.0.schema.json#/$defs/organizationalContact",
+                "$ref": "cyclonedx-party-2.0.schema.json#/$defs/partyChoice",
                 "title": "Author",
-                "description": "The author of the evidence."
+                "description": "The author of the evidence. The party's `roles` should include `\"author\"`."
               },
               "reviewer": {
-                "$ref": "cyclonedx-common-2.0.schema.json#/$defs/organizationalContact",
+                "$ref": "cyclonedx-party-2.0.schema.json#/$defs/partyChoice",
                 "title": "Reviewer",
-                "description": "The reviewer of the evidence."
+                "description": "The reviewer of the evidence. The party's `roles` should include `\"reviewer\"`."
               },
               "signatures": {
                 "$ref": "cyclonedx-common-2.0.schema.json#/$defs/signatures"
@@ -291,10 +284,9 @@
           "additionalProperties": false,
           "properties": {
             "organizations": {
-              "type": "array",
               "title": "Organizations",
               "description": "The list of organizations which claims are made against.",
-              "items": {"$ref": "cyclonedx-common-2.0.schema.json#/$defs/organizationalEntity"}
+              "$ref": "cyclonedx-party-2.0.schema.json#/$defs/parties"
             },
             "components": {
               "type": "array",
@@ -324,36 +316,31 @@
                 "type": "object",
                 "title": "Signatory",
                 "additionalProperties": false,
-                "oneOf": [
+                "required": ["signatory"],
+                "anyOf": [
                   {
                     "properties": { "signatures": true },
                     "required": ["signatures"]
                   },
                   {
-                    "properties": { "externalReference": true, "organization": true },
-                    "required": ["externalReference", "organization"]
+                    "properties": { "externalReference": true },
+                    "required": ["externalReference"]
                   }
                 ],
                 "properties": {
-                  "name": {
-                    "type": "string",
-                    "title": "Name",
-                    "description": "The signatory's name."
-                  },
-                  "role": {
-                    "type": "string",
-                    "title": "Role",
-                    "description": "The signatory's role within an organization."
+                  "signatory": {
+                    "title": "Signatory",
+                    "description": "The individual that signs.",
+                    "$ref": "cyclonedx-party-2.0.schema.json#/$defs/partyChoice"
                   },
                   "signatures": {
+                    "title": "Signature",
+                    "description": "The individual's signature.",
                     "$ref": "cyclonedx-common-2.0.schema.json#/$defs/signatures"
                   },
-                  "organization": {
-                    "$ref": "cyclonedx-common-2.0.schema.json#/$defs/organizationalEntity",
-                    "title": "Organization",
-                    "description": "The signatory's organization."
-                  },
                   "externalReference": {
+                    "title": "URL to the individual's signature.",
+                    "description": "The URL of a signature. Should have `type=\"electronic-signature\"`.",
                     "$ref": "cyclonedx-common-2.0.schema.json#/$defs/externalReference"
                   }
                 }
