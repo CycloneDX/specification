@@ -127,9 +127,13 @@
       "title": "Certificate URL",
       "description": "This property contains a uniform resource identifier (URI) [IETF RFC 3986] that refers to a resource for an X.509 public key certificate or certificate chain [IETF RFC 5280] for the algorithm selected in the `algorithm` property and MUST follow the requirements defined in section 4.6 of [IETF RFC 7517] as quoted here. \"The identified resource MUST provide a representation of the certificate or certificate chain that conforms to RFC 5280 [IETF RFC 5280] in PEM-encoded form, with each certificate delimited as specified in section 6.1 of RFC 4945 [IETF RFC 4945]. The key in the first certificate MUST match the public key. The protocol used to acquire the resource MUST provide integrity protection; an HTTP GET request to retrieve the certificate MUST use TLS [IETF RFC 2818] [IETF RFC 5246]; the identity of the server MUST be validated, as per section 6 of RFC 6125 [IETF RFC 6125].\" This property is called `\"x5u\"` in section 4.6 of [IETF RFC 7517].",
       "$comment": "Normative source: ITU-T X.590 clause 6.2.1",
-      "type": "string",
-      "format": "uri",
-      "pattern": "^https://",
+      "allOf": [
+        { "$ref": "cyclonedx-common-2.0.schema.json#/$defs/RFC_3986/$defs/uri" },
+        {
+          "type": "string",
+          "pattern": "^https://"
+        }
+      ],
       "examples": [
         "https://pki.example.com/certs/signing-cert.pem"
       ]
