@@ -20,17 +20,20 @@
       "title": "BOM-Link Document",
       "description": "Descriptor for another BOM document. See <https://cyclonedx.org/capabilities/bomlink/>.",
       "type": "string",
-      "format": "iri-reference",
       "pattern": "^urn:cdx:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[1-9][0-9]*$",
       "$comment": "part of the pattern is based on `bom.serialNumber`'s pattern"
     },
     "bomLinkElementType": {
       "title": "BOM-Link Element",
       "description": "Descriptor for an element in a BOM document. See <https://cyclonedx.org/capabilities/bomlink/>.",
-      "type": "string",
-      "format": "iri-reference",
-      "pattern": "^urn:cdx:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[1-9][0-9]*#.+$",
-      "$comment": "part of the pattern is based on `bom.serialNumber`'s pattern"
+      "allOf": [
+        { "$ref": "#/$defs/RFC_3987/$defs/iri-reference" },
+        {
+          "type": "string",
+          "pattern": "^urn:cdx:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[1-9][0-9]*#.+$",
+          "$comment": "part of the pattern is based on `bom.serialNumber`'s pattern"
+        }
+      ]
     },
     "bomLink": {
       "title": "BOM-Link",
@@ -389,8 +392,7 @@
         "url": {
           "type": "array",
           "items": {
-            "type": "string",
-            "format": "iri-reference"
+            "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
           },
           "title": "Organization URL(s)",
           "description": "The URL of the organization. Multiple URLs are allowed.",
@@ -625,8 +627,7 @@
           "required": ["$schema"],
           "properties": {
             "$schema": {
-              "type": "string",
-              "format": "uri"
+              "$ref": "#/$defs/RFC_3986/$defs/uri"
             }
           }
         },
@@ -798,10 +799,9 @@
           "description": "A unique identifier of the commit. This may be version control specific. For example, Subversion uses revision numbers whereas git uses commit hashes."
         },
         "url": {
-          "type": "string",
           "title": "URL",
           "description": "The URL to the commit. This URL will typically point to a commit in a version control system.",
-          "format": "iri-reference"
+          "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
         },
         "author": {
           "title": "Author",
@@ -920,10 +920,9 @@
           "$ref": "#/$defs/attachment"
         },
         "url": {
-          "type": "string",
           "title": "URL",
           "description": "Specifies the URL to the diff.",
-          "format": "iri-reference"
+          "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
         }
       }
     },
@@ -982,18 +981,16 @@
               ]
             },
             "url": {
-              "type": "string",
               "title": "URL",
               "description": "The url of the issue documentation as provided by the source.",
-              "format": "iri-reference"
+              "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
             }
           }
         },
         "references": {
           "type": "array",
           "items": {
-            "type": "string",
-            "format": "iri-reference"
+            "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
           },
           "title": "References",
           "description": "A collection of URL's for reference. Multiple URLs are allowed.",
@@ -1195,9 +1192,8 @@
                   "description": "A description of the custom unit system."
                 },
                 "url": {
-                  "type": "string",
-                  "format": "iri-reference",
-                  "description": "URL of the specification or registry that defines the unit system."
+                  "description": "URL of the specification or registry that defines the unit system.",
+                  "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
                 }
               }
             }
@@ -1210,10 +1206,9 @@
           "description": "The code of the unit in the unit system."
         },
         "url": {
-          "type": "string",
-          "format": "iri-reference",
           "title": "URL",
-          "description": "URL of the definition of the unit."
+          "description": "URL of the definition of the unit.",
+          "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
         }
       },
       "allOf": [
@@ -1257,8 +1252,7 @@
           "then": {
             "properties": {
               "code": {
-                "type": "string",
-                "format": "iri"
+                "$ref": "#/$defs/RFC_3987/$defs/iri"
               }
             }
           }
@@ -1444,15 +1438,15 @@
       "$defs": {
         "uri": {
           "title": "URI",
-          "description": "A string instance is valid against this attribute if it is a valid URI, according to [RFC 3986](https://www.rfc-editor.org/info/rfc3986/).",
+          "description": "A valid URI, according to [RFC 3986](https://www.rfc-editor.org/info/rfc3986/).",
           "type": "string",
-          "format": "iri"
+          "format": "uri"
         },
         "uri-reference": {
-          "title": "",
-          "description": "A string instance is valid against this attribute if it is a valid URI Reference (either a URI or a relative-reference), according to [RFC 3986](https://www.rfc-editor.org/info/rfc3986/). ",
+          "title": "URI Reference",
+          "description": "A valid URI Reference (either a URI or a relative-reference), according to [RFC 3986](https://www.rfc-editor.org/info/rfc3986/). ",
           "type": "string",
-          "format": "iri-reference"
+          "format": "uri-reference"
         }
       }
     },
@@ -1463,13 +1457,13 @@
       "$defs": {
         "iri": {
           "title": "IRI",
-          "description": "A string instance is valid against this attribute if it is a valid IRI, according to [RFC 3987](https://www.rfc-editor.org/info/rfc3987/).",
+          "description": "A valid IRI, according to [RFC 3987](https://www.rfc-editor.org/info/rfc3987/).",
           "type": "string",
           "format": "iri"
         },
         "iri-reference": {
-          "title": "",
-          "description": "A string instance is valid against this attribute if it is a valid IRI Reference (either an IRI or a relative-reference), according to [RFC 3987](https://www.rfc-editor.org/info/rfc3987/).",
+          "title": "IRI Reference",
+          "description": "A valid IRI Reference (either an IRI or a relative-reference), according to [RFC 3987](https://www.rfc-editor.org/info/rfc3987/).",
           "type": "string",
           "format": "iri-reference"
         }
