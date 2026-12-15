@@ -31,7 +31,7 @@
     "serialNumber": {
       "type": "string",
       "title": "BOM Serial Number",
-      "description": "Every BOM generated SHOULD have a unique serial number, even if the contents of the BOM have not changed over time. If specified, the serial number must conform to [RFC 4122](https://www.ietf.org/rfc/rfc4122.html). Use of serial numbers is recommended.",
+      "description": "Every BOM generated SHOULD have a unique serial number, even if the contents of the BOM have not changed over time. If specified, the serial number must conform to UUID in its lowercase string representation, prefixed with the `urn:uuid:` namespace, as defined by [RFC 4122](https://www.ietf.org/rfc/rfc4122.html). Use of serial numbers is recommended.",
       "examples": [
         "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79"
       ],
@@ -1203,10 +1203,9 @@
               }
             },
             "timestamp": {
-              "type": "string",
-              "format": "date-time",
               "title": "Timestamp",
-              "description": "The date and time (timestamp) when the annotation was created."
+              "description": "The date and time (timestamp) when the annotation was created.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "text": {
               "type": "string",
@@ -1266,7 +1265,7 @@
               "$ref": "#/$defs/cyclonedx-common-2.0/$defs/refIdType"
             },
             "behavior": {
-              "$ref": "../behavior-taxonomy.schema.json",
+              "$ref": "https://cyclonedx.org/schema/behavior-taxonomy.schema.json",
               "title": "Behavior",
               "description": "The behavior from the taxonomy."
             },
@@ -1509,7 +1508,7 @@
               "description": "Position within a sequential graph. Required when the containing graph has `ordering=\"sequential\"`. Ignored when transitions define the order."
             },
             "behavior": {
-              "$ref": "../behavior-taxonomy.schema.json",
+              "$ref": "https://cyclonedx.org/schema/behavior-taxonomy.schema.json",
               "title": "Behavior",
               "description": "For an activity node, the behavior performed, drawn from the taxonomy. Mutually exclusive with `ref` and `graph`."
             },
@@ -1947,10 +1946,9 @@
           "additionalProperties": false,
           "properties": {
             "timestamp": {
-              "type": "string",
               "title": "Timestamp",
-              "format": "date-time",
-              "description": "When the blueprint was created or last updated."
+              "description": "When the blueprint was created or last updated.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "authors": {
               "type": "array",
@@ -1966,20 +1964,18 @@
               "description": "The party that reviewed the blueprint. The party's `roles` should include `\"reviewer\"`."
             },
             "reviewDate": {
-              "type": "string",
               "title": "Review Date",
-              "format": "date-time",
-              "description": "When the blueprint was reviewed."
+              "description": "When the blueprint was reviewed.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "approver": {
               "$ref": "#/$defs/cyclonedx-party-2.0/$defs/partyChoice",
               "description": "The party that approved the blueprint. The party's `roles` should include `\"signatory\"` or a custom role identifying the approving authority."
             },
             "approvalDate": {
-              "type": "string",
               "title": "Approval Date",
-              "format": "date-time",
-              "description": "When the blueprint was approved."
+              "description": "When the blueprint was approved.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "ordinalVersion": {
               "$ref": "#/$defs/cyclonedx-common-2.0/$defs/ordinalVersion"
@@ -2003,16 +1999,14 @@
           "additionalProperties": false,
           "properties": {
             "start": {
-              "type": "string",
               "title": "Start",
-              "format": "date-time",
-              "description": "When the blueprint becomes valid."
+              "description": "When the blueprint becomes valid.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "end": {
-              "type": "string",
               "title": "End",
-              "format": "date-time",
-              "description": "When the blueprint expires."
+              "description": "When the blueprint expires.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "reviewFrequency": {
               "$ref": "#/$defs/cyclonedx-common-2.0/$defs/duration",
@@ -3501,10 +3495,9 @@
               "description": "The approach, test, or evidence that can be used to confirm or disprove this assumption, such as a review, audit, penetration test, or empirical measurement."
             },
             "validationDate": {
-              "type": "string",
               "title": "Validation Date",
-              "format": "date-time",
-              "description": "The date and time when the assumption was last validated or reviewed, used to track staleness and trigger re-evaluation."
+              "description": "The date and time when the assumption was last validated or reviewed, used to track staleness and trigger re-evaluation.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             }
           }
         },
@@ -4070,16 +4063,14 @@
               "description": "Reference using bom-link or `refId` to the party that issued the certification. Typically a certification body, accreditation organization, or regulatory authority."
             },
             "issuedDate": {
-              "type": "string",
-              "format": "date",
               "title": "Issued Date",
-              "description": "Date on which the certification was issued."
+              "description": "Date on which the certification was issued.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/full-date"
             },
             "expirationDate": {
-              "type": "string",
-              "format": "date",
               "title": "Expiration Date",
-              "description": "Date on which the certification expires or requires renewal."
+              "description": "Date on which the certification expires or requires renewal.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/full-date"
             },
             "scope": {
               "type": "string",
@@ -4203,10 +4194,9 @@
               "description": "One or more path expressions used to locate values within a CycloneDX artifact or payload.\nExactly one of the `pointers` or `expressions` elements shall be present."
             },
             "timestamp": {
-              "type": "string",
-              "format": "date-time",
               "title": "Timestamp",
-              "description": "The date and time when the attribution was made or the information was supplied."
+              "description": "The date and time when the attribution was made or the information was supplied.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "attributedTo": {
               "$ref": "#/$defs/cyclonedx-common-2.0/$defs/refLinkType",
@@ -4981,6 +4971,36 @@
             }
           }
         },
+        "RFC_3339": {
+          "title": "RFC 3339",
+          "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+          "$defs": {
+            "date-time": {
+              "title": "RFC 3339 date-time",
+              "description": "A date and time, expressed as an [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339) `date-time`.",
+              "$comment": "Validation relies on the JSON Schema `date-time` format, which is defined by RFC 3339.",
+              "type": "string",
+              "format": "date-time",
+              "examples": [
+                "2024-05-21T13:45:00Z",
+                "2024-05-21T15:45:00.123+02:00"
+              ]
+            },
+            "full-date": {
+              "title": "RFC 3339 full-date",
+              "description": "A calendar date, expressed as an [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339) `full-date`.",
+              "$comment": "Validation relies on the JSON Schema `date` format, which is defined by RFC 3339.",
+              "type": "string",
+              "format": "date",
+              "examples": [
+                "2024-05-21"
+              ]
+            }
+          },
+          "not": {
+            "$comment": "This schema is hollow: it is not referenced and only remains as a container for structures that are still in use. Itself must not be used for validation."
+          }
+        },
         "duration": {
           "type": "string",
           "title": "Duration",
@@ -5320,10 +5340,9 @@
           "additionalProperties": false,
           "properties": {
             "timestamp": {
-              "type": "string",
-              "format": "date-time",
               "title": "Timestamp",
-              "description": "The timestamp in which the action occurred."
+              "description": "The timestamp in which the action occurred.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "name": {
               "type": "string",
@@ -5393,7 +5412,6 @@
         "unitSymbol": {
           "title": "Unit Symbol",
           "description": "A predefined unit symbol. The symbols cover time, data size, throughput, compute, energy, carbon dioxide equivalent, and ratio quantities. The unit one, written as `\"1\"`, is used for counts and dimensionless quantities. Where a symbol differs from its UCUM code, the code is noted in its definition.",
-          "type": "string",
           "enum": [
             "ns",
             "us",
@@ -5485,7 +5503,6 @@
               "oneOf": [
                 {
                   "title": "Predefined Unit System",
-                  "type": "string",
                   "enum": [
                     "ucum",
                     "unece-rec20",
@@ -5794,6 +5811,27 @@
                 ]
               }
             }
+          }
+        },
+        "ISO_4217": {
+          "title": "ISO 4217",
+          "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+          "$defs": {
+            "alpha-3": {
+              "title": "ISO 4217 alphabetic currency code",
+              "description": "Three-letter [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) alphabetic currency code (for example, `\"EUR\"` for the euro).",
+              "$comment": "The pattern validates only the syntactic format of the code. It does not verify whether the value is an officially assigned ISO 4217 code. Implementations are responsible for validating values against the applicable ISO 4217 code list.",
+              "type": "string",
+              "pattern": "^[A-Z]{3}$",
+              "examples": [
+                "EUR",
+                "USD",
+                "JPY"
+              ]
+            }
+          },
+          "not": {
+            "$comment": "This schema is hollow: it is not referenced and only remains as a container for structures that are still in use. Itself must not be used for validation."
           }
         }
       },
@@ -6564,10 +6602,9 @@
               "description": "The parties involved in detecting the license and the perspective from which the detection is asserted."
             },
             "timestamp": {
-              "type": "string",
-              "format": "date-time",
               "title": "Timestamp",
-              "description": "The date and time at which the license was detected."
+              "description": "The date and time at which the license was detected.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             }
           }
         },
@@ -6636,10 +6673,9 @@
               "description": "The parties involved in detecting the copyright statement and the perspective from which the detection is asserted."
             },
             "timestamp": {
-              "type": "string",
-              "format": "date-time",
               "title": "Timestamp",
-              "description": "The date and time at which the copyright statement was detected."
+              "description": "The date and time at which the copyright statement was detected.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             }
           }
         },
@@ -6689,10 +6725,9 @@
               "description": "The party asserting this identity determination and the perspective from which it is made. Attribution lets identity determinations from different parties, such as a supplier and a downstream analyzer, coexist and be weighed."
             },
             "timestamp": {
-              "type": "string",
-              "format": "date-time",
               "title": "Timestamp",
-              "description": "The date and time at which this identity determination was made or last held to be valid."
+              "description": "The date and time at which this identity determination was made or last held to be valid.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             }
           }
         },
@@ -7071,7 +7106,6 @@
           "oneOf": [
             {
               "title": "Predefined Activity",
-              "type": "string",
               "enum": [
                 "design",
                 "data-collection",
@@ -7197,7 +7231,6 @@
           "oneOf": [
             {
               "title": "Predefined Energy Source",
-              "type": "string",
               "enum": [
                 "coal",
                 "oil",
@@ -7340,7 +7373,6 @@
               "description": "The enumeration the completeness assertion applies to. Either a predefined kind or a custom kind described by name and description.",
               "oneOf": [
                 {
-                  "type": "string",
                   "enum": [
                     "components",
                     "dependencies",
@@ -7740,7 +7772,7 @@
                   }
                 },
                 "algorithmFamily": {
-                  "$ref": "../cryptography-defs.schema.json#/definitions/algorithmFamiliesEnum",
+                  "$ref": "http://cyclonedx.org/schema/cryptography-defs.schema.json#/definitions/algorithmFamiliesEnum",
                   "title": "Algorithm Family",
                   "description": "A valid algorithm family identifier. If specified, this value shall be one of the enumeration of valid algorithm Family identifiers defined in the `cryptography-defs.schema.json` subschema.",
                   "examples": [
@@ -7755,7 +7787,7 @@
                   "description": "An identifier for the parameter set of the cryptographic algorithm. Examples: in AES128, `\"128\"` identifies the key length in bits, in SHA256, `\"256\"` identifies the digest length, `\"128\"` in SHAKE128 identifies its maximum security level in bits, and `\"SHA2-128s\"` identifies a parameter set used in SLH-DSA (FIPS205)."
                 },
                 "ellipticCurve": {
-                  "$ref": "../cryptography-defs.schema.json#/definitions/ellipticCurvesEnum",
+                  "$ref": "http://cyclonedx.org/schema/cryptography-defs.schema.json#/definitions/ellipticCurvesEnum",
                   "title": "Elliptic Curve",
                   "description": "The specific underlying Elliptic Curve (EC) definition employed which is an indicator of the level of security strength, performance and complexity. If specified, this value shall be one of the enumeration of valid elliptic curves identifiers defined in the `cryptography-defs.schema.json` subschema."
                 },
@@ -7966,16 +7998,14 @@
                   "description": "The issuer name for the certificate."
                 },
                 "notValidBefore": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Not Valid Before",
-                  "description": "The date and time according to ISO-8601 standard from which the certificate is valid."
+                  "description": "The date and time according to ISO-8601 standard from which the certificate is valid.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "notValidAfter": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Not Valid After",
-                  "description": "The date and time according to ISO-8601 standard from which the certificate is not valid anymore."
+                  "description": "The date and time according to ISO-8601 standard from which the certificate is not valid anymore.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "certificateFormat": {
                   "type": "string",
@@ -8003,7 +8033,7 @@
                 "fingerprint": {
                   "$ref": "#/$defs/cyclonedx-cryptography-2.0/$defs/fingerprint",
                   "title": "Certificate Fingerprint",
-                  "description": "The fingerprint is a cryptographic hash of the certificate excluding it's signature."
+                  "description": "The fingerprint (also known as a thumbprint) is a cryptographic hash of the complete encoded certificate, including its signature. For X.509 certificates ([RFC 5280](https://www.rfc-editor.org/info/rfc5280/)), it is computed over the DER encoding ([ITU-T X.690](https://www.itu.int/rec/T-REC-X.690)) of the certificate, as for the `x5t` and `x5t#S256` thumbprints defined in [RFC 7515](https://www.rfc-editor.org/info/rfc7515/). It is not computed over a text encoding such as PEM ([RFC 7468](https://www.rfc-editor.org/info/rfc7468/))."
                 },
                 "certificateState": {
                   "type": "array",
@@ -8077,34 +8107,29 @@
                   }
                 },
                 "creationDate": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Creation Date",
-                  "description": "The date and time (timestamp) when the certificate was created or pre-activated."
+                  "description": "The date and time (timestamp) when the certificate was created or pre-activated.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "activationDate": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Activation Date",
-                  "description": "The date and time (timestamp) when the certificate was activated."
+                  "description": "The date and time (timestamp) when the certificate was activated.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "deactivationDate": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Deactivation Date",
-                  "description": "The date and time (timestamp) when the related certificate was deactivated."
+                  "description": "The date and time (timestamp) when the related certificate was deactivated.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "revocationDate": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Revocation Date",
-                  "description": "The date and time (timestamp) when the certificate was revoked."
+                  "description": "The date and time (timestamp) when the certificate was revoked.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "destructionDate": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Destruction Date",
-                  "description": "The date and time (timestamp) when the certificate was destroyed."
+                  "description": "The date and time (timestamp) when the certificate was destroyed.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "renewal": {
                   "$ref": "#/$defs/cyclonedx-cryptography-2.0/$defs/lifecycleControl",
@@ -8267,28 +8292,24 @@
                   "description": "How this cryptographic material is rotated under the same algorithm."
                 },
                 "creationDate": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Creation Date",
-                  "description": "The date and time (timestamp) when the related cryptographic material was created."
+                  "description": "The date and time (timestamp) when the related cryptographic material was created.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "activationDate": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Activation Date",
-                  "description": "The date and time (timestamp) when the related cryptographic material was activated."
+                  "description": "The date and time (timestamp) when the related cryptographic material was activated.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "updateDate": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Update Date",
-                  "description": "The date and time (timestamp) when the related cryptographic material was updated."
+                  "description": "The date and time (timestamp) when the related cryptographic material was updated.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "expirationDate": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Expiration Date",
-                  "description": "The date and time (timestamp) when the related cryptographic material expires."
+                  "description": "The date and time (timestamp) when the related cryptographic material expires.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "value": {
                   "type": "string",
@@ -8340,7 +8361,7 @@
               "additionalProperties": false,
               "properties": {
                 "type": {
-                  "$ref": "../cryptography-defs.schema.json#/definitions/protocolFamiliesEnum",
+                  "$ref": "http://cyclonedx.org/schema/cryptography-defs.schema.json#/definitions/protocolFamiliesEnum",
                   "title": "Protocol Type",
                   "description": "The concrete protocol type. If specified, this value shall be one of the enumeration of valid protocol families defined in the `cryptography-defs.schema.json` subschema."
                 },
@@ -8618,6 +8639,7 @@
             "decrypt",
             "digest",
             "tag",
+            "tagver",
             "keyderive",
             "sign",
             "verify",
@@ -8639,6 +8661,7 @@
             "decrypt": "Transforms ciphertext into plaintext.",
             "digest": "Computes a hash value from input data.",
             "tag": "Generates an authentication tag for data integrity.",
+            "tagver": "Uses a key to check a supplied authentication tag against the data it covers.",
             "keyderive": "Derives keys from another key or shared secret.",
             "sign": "Creates a digital signature using a private key.",
             "verify": "Verifies a digital signature using a public key.",
@@ -8706,17 +8729,18 @@
         "relatedCryptographicAsset": {
           "type": "object",
           "title": "Related Cryptographic Asset",
-          "description": "A cryptographic assets related to this component.",
+          "description": "A cryptographic asset related to this component.",
           "additionalProperties": false,
           "properties": {
             "type": {
               "type": "string",
               "title": "Type",
-              "description": "Specifies the mechanism by which the cryptographic asset is secured by.",
+              "description": "The kind of referenced cryptographic asset, such as an algorithm, certificate, public key, or private key.",
               "examples": [
-                "publicKey",
-                "privateKey",
-                "algorithm"
+                "public-key",
+                "private-key",
+                "algorithm",
+                "certificate"
               ]
             },
             "ref": {
@@ -10038,16 +10062,14 @@
                     }
                   },
                   "created": {
-                    "type": "string",
-                    "format": "date-time",
                     "title": "Created",
-                    "description": "The date and time (timestamp) when the evidence was created."
+                    "description": "The date and time (timestamp) when the evidence was created.",
+                    "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                   },
                   "expires": {
-                    "type": "string",
-                    "format": "date-time",
                     "title": "Expires",
-                    "description": "The date and time (timestamp) when the evidence is no longer valid."
+                    "description": "The date and time (timestamp) when the evidence is no longer valid.",
+                    "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                   },
                   "author": {
                     "$ref": "#/$defs/cyclonedx-common-2.0/$defs/organizationalContact",
@@ -10402,16 +10424,14 @@
               "description": "The owner of the system where the subject was found."
             },
             "startTime": {
-              "type": "string",
-              "format": "date-time",
               "title": "Start Time",
-              "description": "The date and time when the process detecting the occurrence started."
+              "description": "The date and time when the process detecting the occurrence started.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "endTime": {
-              "type": "string",
-              "format": "date-time",
               "title": "End Time",
-              "description": "The date and time when the process detecting the occurrence ended."
+              "description": "The date and time when the process detecting the occurrence ended.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "usageCount": {
               "type": "integer",
@@ -11142,14 +11162,12 @@
             "timeStart": {
               "title": "Time start",
               "description": "The date and time (timestamp) when the task started.",
-              "type": "string",
-              "format": "date-time"
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "timeEnd": {
               "title": "Time end",
               "description": "The date and time (timestamp) when the task ended.",
-              "type": "string",
-              "format": "date-time"
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "workspaces": {
               "title": "Workspaces",
@@ -11266,14 +11284,12 @@
             "timeStart": {
               "title": "Time start",
               "description": "The date and time (timestamp) when the task started.",
-              "type": "string",
-              "format": "date-time"
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "timeEnd": {
               "title": "Time end",
               "description": "The date and time (timestamp) when the task ended.",
-              "type": "string",
-              "format": "date-time"
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "workspaces": {
               "title": "Workspaces",
@@ -11595,8 +11611,7 @@
             "timeActivated": {
               "title": "Time activated",
               "description": "The date and time (timestamp) when the trigger was activated.",
-              "type": "string",
-              "format": "date-time"
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "inputs": {
               "title": "Inputs",
@@ -11646,8 +11661,7 @@
             "timeReceived": {
               "title": "Time Received",
               "description": "The date and time (timestamp) when the event was received.",
-              "type": "string",
-              "format": "date-time"
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "data": {
               "title": "Data",
@@ -11990,21 +12004,26 @@
       "$defs": {
         "timestamp": {
           "title": "Timestamp",
-          "description": "An RFC 3339 timestamp in the UTC+0 time zone. Must use the `\"Z\"` suffix. Sub-second precision, when present, MUST be exactly three digits (millisecond precision). If no sub-second digits are included, the decimal point MUST NOT be present. Matches the pattern: `yyyy-mm-ddThh:mm:ss[.sss]Z`.",
-          "$comment": "Normative source: ITU-T X.590 clause 6.1",
+          "description": "An RFC 3339 UTC timestamp using Zulu time, ending with `\"Z\"`. The format shall be `YYYY-MM-DDTHH:MM:SSZ` or include optional fractional seconds, e.g., `YYYY-MM-DDTHH:MM:SS.sssZ`. Without fractional seconds, the decimal point shall not be present. Offsets such as `\"+00:00\"` are not allowed.",
+          "$comment": "Normative source: ITU-T X.590 clause 6.1. The `date-time` format is kept next to the pattern on purpose: the pattern only checks the shape, while the format also checks, on a best-effort basis, that the date exists, such as February 29 only in leap years.",
           "type": "string",
+          "format": "date-time",
           "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?Z$",
           "examples": [
             "2023-10-29T13:56:08Z",
+            "2023-10-29T13:56:08.1Z",
+            "2023-10-29T13:56:08.12Z",
             "2023-10-29T13:56:08.000Z",
-            "2023-11-15T08:30:00.123Z"
+            "2023-11-15T08:30:00.1234Z",
+            "2023-11-15T08:30:00.123456789Z"
           ],
           "$defs": {
             "withMilliseconds": {
-              "$comment": "Internal helper for timestamp. Not part of the public schema API — do not reference externally; may change without notice.",
+              "$comment": "Internal helper for timestamp. Not part of the public schema API, do not reference externally; may change without notice. The `date-time` format is kept next to the pattern on purpose: the pattern only checks the shape, while the format also checks, on a best-effort basis, that the date exists, such as February 29 only in leap years.",
               "title": "Timestamp with Milliseconds",
-              "description": "An RFC 3339 timestamp in the UTC+0 time zone. Must use the `\"Z\"` suffix. Sub-second precision MUST be exactly three digits (millisecond precision). Matches the pattern: `yyyy-mm-ddThh:mm:ss.sssZ`.",
+              "description": "An RFC 3339 UTC timestamp with millisecond precision and using Zulu time, ending with `\"Z\"`. The format shall be `YYYY-MM-DDTHH:MM:SS.sssZ`, with exactly three digits of fractional seconds.",
               "type": "string",
+              "format": "date-time",
               "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9][0-9][0-9]Z$",
               "examples": [
                 "2023-10-29T13:56:08.000Z",
@@ -12383,7 +12402,7 @@
               "description": "An identifier which can be used to reference the license elsewhere in the document. Every `refId` shall be unique within the document."
             },
             "id": {
-              "$ref": "../spdx.schema.json",
+              "$ref": "http://cyclonedx.org/schema/spdx.schema.json",
               "title": "License ID (SPDX)",
               "description": "A valid SPDX license identifier. If specified, this value shall be one of the enumeration of valid SPDX license identifiers defined in the spdx.schema.json (or spdx.xml) subschema which is synchronized with the official SPDX license list.",
               "examples": [
@@ -12679,16 +12698,14 @@
               }
             },
             "lastRenewal": {
-              "type": "string",
-              "format": "date-time",
               "title": "Last Renewal",
-              "description": "The timestamp indicating when the license was last renewed. For new purchases, this is often the purchase or acquisition date. For non-perpetual licenses or subscriptions, this is the timestamp of when the license was last renewed."
+              "description": "The timestamp indicating when the license was last renewed. For new purchases, this is often the purchase or acquisition date. For non-perpetual licenses or subscriptions, this is the timestamp of when the license was last renewed.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "expiration": {
-              "type": "string",
-              "format": "date-time",
               "title": "Expiration",
-              "description": "The timestamp indicating when the current license expires (if applicable)."
+              "description": "The timestamp indicating when the current license expires (if applicable).",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             }
           }
         }
@@ -12707,10 +12724,9 @@
           "additionalProperties": false,
           "properties": {
             "timestamp": {
-              "type": "string",
-              "format": "date-time",
               "title": "Timestamp",
-              "description": "The date and time (timestamp) when the BOM was created."
+              "description": "The date and time (timestamp) when the BOM was created.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "lifecycles": {
               "$ref": "#/$defs/cyclonedx-common-2.0/$defs/lifecycles"
@@ -13166,16 +13182,14 @@
               "description": "URL to an image representing the organization. Useful for catalog, datasheet, and user interface views."
             },
             "foundingDate": {
-              "type": "string",
-              "format": "date",
               "title": "Founding Date",
-              "description": "The date the organization was founded. Supports supplier due diligence and age-of-organization signals."
+              "description": "The date the organization was founded. Supports supplier due diligence and age-of-organization signals.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/full-date"
             },
             "dissolutionDate": {
-              "type": "string",
-              "format": "date",
               "title": "Dissolution Date",
-              "description": "The date the organization was dissolved or wound down. When present, the organization is no longer active."
+              "description": "The date the organization was dissolved or wound down. When present, the organization is no longer active.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/full-date"
             },
             "jurisdiction": {
               "type": "string",
@@ -13801,14 +13815,12 @@
               "description": "The value of the identifier."
             },
             "issuedDate": {
-              "type": "string",
-              "format": "date",
-              "title": "Issued Date"
+              "title": "Issued Date",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/full-date"
             },
             "expirationDate": {
-              "type": "string",
-              "format": "date",
-              "title": "Expiration Date"
+              "title": "Expiration Date",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/full-date"
             },
             "issuer": {
               "$ref": "#/$defs/cyclonedx-common-2.0/$defs/elementLink",
@@ -14008,22 +14020,19 @@
               "description": "A brief summary of the invention described in the patent. Aligned with `Abstract` and `P` in WIPO ST.96. Refer to [Abstract in ST.96](https://www.wipo.int/standards/XMLSchema/ST96/V8_0/Patent/Abstract.xsd)."
             },
             "filingDate": {
-              "type": "string",
-              "format": "date",
               "title": "Filing Date",
-              "description": "The date the patent application was filed with the jurisdiction. Aligned with `FilingDate` in WIPO ST.96. Refer to [FilingDate in ST.96](https://www.wipo.int/standards/XMLSchema/ST96/V8_0/Patent/FilingDate.xsd)."
+              "description": "The date the patent application was filed with the jurisdiction. Aligned with `FilingDate` in WIPO ST.96. Refer to [FilingDate in ST.96](https://www.wipo.int/standards/XMLSchema/ST96/V8_0/Patent/FilingDate.xsd).",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/full-date"
             },
             "grantDate": {
-              "type": "string",
-              "format": "date",
               "title": "Grant Date",
-              "description": "The date the patent was granted by the jurisdiction. Aligned with `GrantDate` in WIPO ST.96. Refer to [GrantDate in ST.96](https://www.wipo.int/standards/XMLSchema/ST96/V8_0/Patent/GrantDate.xsd)."
+              "description": "The date the patent was granted by the jurisdiction. Aligned with `GrantDate` in WIPO ST.96. Refer to [GrantDate in ST.96](https://www.wipo.int/standards/XMLSchema/ST96/V8_0/Patent/GrantDate.xsd).",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/full-date"
             },
             "patentExpirationDate": {
-              "type": "string",
-              "format": "date",
               "title": "Expiration Date",
-              "description": "The date the patent expires. Derived from grant or filing date according to jurisdiction-specific rules."
+              "description": "The date the patent expires. Derived from grant or filing date according to jurisdiction-specific rules.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/full-date"
             },
             "patentLegalStatus": {
               "title": "Legal Status",
@@ -14216,10 +14225,9 @@
           ]
         },
         "patentFilingDate": {
-          "type": "string",
-          "format": "date",
           "title": "Filing Date",
-          "description": "The date the priority application was filed, aligned with `FilingDate` in ST.96. Refer to [FilingDate in ST.96](https://www.wipo.int/standards/XMLSchema/ST96/V8_0/Patent/FilingDate.xsd)."
+          "description": "The date the priority application was filed, aligned with `FilingDate` in ST.96. Refer to [FilingDate in ST.96](https://www.wipo.int/standards/XMLSchema/ST96/V8_0/Patent/FilingDate.xsd).",
+          "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/full-date"
         },
         "priorityApplication": {
           "type": "object",
@@ -14943,10 +14951,9 @@
               }
             },
             "observedDate": {
-              "type": "string",
-              "format": "date",
               "title": "Observed Date",
-              "description": "Date on which the lead time was observed or quoted."
+              "description": "Date on which the lead time was observed or quoted.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/full-date"
             }
           }
         },
@@ -15054,10 +15061,9 @@
               "description": "A short description of the release."
             },
             "timestamp": {
-              "type": "string",
-              "format": "date-time",
               "title": "Timestamp",
-              "description": "The date and time (timestamp) when the release note was created."
+              "description": "The date and time (timestamp) when the release note was created.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "aliases": {
               "type": "array",
@@ -16389,9 +16395,8 @@
               "description": "The estimated financial loss, in the units given by currency."
             },
             "currency": {
-              "type": "string",
-              "pattern": "^[A-Z]{3}$",
-              "description": "The currency of the financial values, as an [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) code."
+              "description": "The currency of the financial values, as an [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) code.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/ISO_4217/$defs/alpha-3"
             },
             "affectedUsers": {
               "type": "integer",
@@ -16589,10 +16594,9 @@
               "description": "The party accountable for this response. May be an inline party object or a reference to a previously declared party."
             },
             "targetDate": {
-              "type": "string",
-              "format": "date-time",
               "title": "Target Date",
-              "description": "The date by which this response is targeted to be implemented."
+              "description": "The date by which this response is targeted to be implemented.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "addresses": {
               "type": "array",
@@ -16799,9 +16803,8 @@
               ]
             },
             "timestamp": {
-              "type": "string",
-              "format": "date-time",
-              "description": "When the assessment was performed."
+              "description": "When the assessment was performed.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "scope": {
               "type": "string",
@@ -16996,9 +16999,8 @@
               "description": "Recommendations from the assessment."
             },
             "nextReview": {
-              "type": "string",
-              "format": "date-time",
-              "description": "When the next review should occur."
+              "description": "When the next review should occur.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "riskAppetites": {
               "type": "array",
@@ -17109,9 +17111,8 @@
               "description": "The time horizon over which this appetite applies, expressed as an [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) duration, for example `\"P1Y\"` for one year."
             },
             "nextReview": {
-              "type": "string",
-              "format": "date-time",
-              "description": "When this appetite is next due for review, since appetite changes with strategy, market conditions, and the threat landscape."
+              "description": "When this appetite is next due for review, since appetite changes with strategy, market conditions, and the threat landscape.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "categories": {
               "type": "array",
@@ -19280,28 +19281,24 @@
               }
             },
             "created": {
-              "type": "string",
-              "format": "date-time",
               "title": "Created",
-              "description": "The date and time (timestamp) when the vulnerability record was created in the vulnerability database."
+              "description": "The date and time (timestamp) when the vulnerability record was created in the vulnerability database.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "published": {
-              "type": "string",
-              "format": "date-time",
               "title": "Published",
-              "description": "The date and time (timestamp) when the vulnerability record was first published."
+              "description": "The date and time (timestamp) when the vulnerability record was first published.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "updated": {
-              "type": "string",
-              "format": "date-time",
               "title": "Updated",
-              "description": "The date and time (timestamp) when the vulnerability record was last updated."
+              "description": "The date and time (timestamp) when the vulnerability record was last updated.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "rejected": {
-              "type": "string",
-              "format": "date-time",
               "title": "Rejected",
-              "description": "The date and time (timestamp) when the vulnerability record was rejected (if applicable)."
+              "description": "The date and time (timestamp) when the vulnerability record was rejected (if applicable).",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "credits": {
               "type": "object",
@@ -19393,16 +19390,14 @@
                   "description": "Detailed description of the impact including methods used during assessment. If a vulnerability is not exploitable, this field should include specific details on why the component or service is not impacted by this vulnerability."
                 },
                 "firstIssued": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "First Issued",
-                  "description": "The date and time (timestamp) when the analysis was first issued."
+                  "description": "The date and time (timestamp) when the analysis was first issued.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 },
                 "lastUpdated": {
-                  "type": "string",
-                  "format": "date-time",
                   "title": "Last Updated",
-                  "description": "The date and time (timestamp) when the analysis was last updated."
+                  "description": "The date and time (timestamp) when the analysis was last updated.",
+                  "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
                 }
               }
             },
@@ -19668,10 +19663,9 @@
               "description": "Textual representation of the metric values used to score the vulnerability."
             },
             "timestamp": {
-              "type": "string",
-              "format": "date-time",
               "title": "Timestamp",
-              "description": "The date and time the rating was produced or observed. Relevant to methods whose scores are recalculated on a schedule."
+              "description": "The date and time the rating was produced or observed. Relevant to methods whose scores are recalculated on a schedule.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             },
             "justification": {
               "type": "string",
@@ -19929,10 +19923,9 @@
               "description": "The party asserting this determination and the perspective from which it is made. Attribution lets determinations from different vantages, such as a supplier and a downstream consumer, coexist and be weighed independently."
             },
             "timestamp": {
-              "type": "string",
-              "format": "date-time",
               "title": "Timestamp",
-              "description": "The date and time at which this determination was made or last held to be valid. Exploitability is time sensitive, so a consumer can use this to judge how current the determination is."
+              "description": "The date and time at which this determination was made or last held to be valid. Exploitability is time sensitive, so a consumer can use this to judge how current the determination is.",
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/RFC_3339/$defs/date-time"
             }
           },
           "allOf": [
@@ -20091,7 +20084,6 @@
               "oneOf": [
                 {
                   "title": "Pre-Defined Kind",
-                  "type": "string",
                   "enum": [
                     "flaw",
                     "hazard",
@@ -20199,7 +20191,6 @@
               "oneOf": [
                 {
                   "title": "Pre-Defined Scheme",
-                  "type": "string",
                   "enum": [
                     "cwe",
                     "imdrf-aet",
@@ -20304,7 +20295,6 @@
               "oneOf": [
                 {
                   "title": "Pre-Defined Taxonomy",
-                  "type": "string",
                   "enum": [
                     "nist-sp-1270",
                     "iso-iec-tr-24027",
