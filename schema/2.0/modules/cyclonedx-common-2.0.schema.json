@@ -20,9 +20,8 @@
       "title": "BOM-Link Document",
       "description": "Descriptor for another BOM document. See <https://cyclonedx.org/capabilities/bomlink/>.",
       "type": "string",
-      "format": "iri-reference",
       "pattern": "^urn:cdx:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[1-9][0-9]*$",
-      "$comment": "part of the pattern is based on `bom.serialNumber`'s pattern"
+      "$comment": "Part of the pattern is based on `bom.serialNumber`'s pattern."
     },
     "bomLinkElementType": {
       "title": "BOM-Link Element",
@@ -30,7 +29,7 @@
       "type": "string",
       "format": "iri-reference",
       "pattern": "^urn:cdx:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[1-9][0-9]*#.+$",
-      "$comment": "part of the pattern is based on `bom.serialNumber`'s pattern"
+      "$comment": "Part of the pattern is based on `bom.serialNumber`'s pattern. Keeping the format `iri-reference` to enforce proper encoding of reserved characters (e.g. non-printable characters or a second `#`)."
     },
     "bomLink": {
       "title": "BOM-Link",
@@ -174,8 +173,7 @@
           "anyOf": [
             {
               "title": "URL",
-              "type": "string",
-              "format": "iri-reference"
+              "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
             },
             {
               "title": "BOM-Link",
@@ -400,8 +398,7 @@
         "url": {
           "type": "array",
           "items": {
-            "type": "string",
-            "format": "iri-reference"
+            "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
           },
           "title": "Organization URL(s)",
           "description": "The URL of the organization. Multiple URLs are allowed.",
@@ -439,11 +436,9 @@
           "examples": ["Contact name"]
         },
         "email": {
-          "type": "string",
-          "format": "idn-email",
           "title": "Email Address",
           "description": "The email address of the contact.",
-          "examples": ["firstname.lastname@example.com"]
+          "$ref": "#/$defs/RFC_6531/$defs/internationalized-email"
         },
         "phone": {
           "type": "string",
@@ -634,8 +629,7 @@
           "required": ["$schema"],
           "properties": {
             "$schema": {
-              "type": "string",
-              "format": "uri"
+              "$ref": "#/$defs/RFC_3986/$defs/uri"
             }
           }
         },
@@ -831,10 +825,9 @@
           "description": "A unique identifier of the commit. This may be version control specific. For example, Subversion uses revision numbers whereas git uses commit hashes."
         },
         "url": {
-          "type": "string",
           "title": "URL",
           "description": "The URL to the commit. This URL will typically point to a commit in a version control system.",
-          "format": "iri-reference"
+          "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
         },
         "author": {
           "title": "Author",
@@ -953,10 +946,9 @@
           "$ref": "#/$defs/attachment"
         },
         "url": {
-          "type": "string",
           "title": "URL",
           "description": "Specifies the URL to the diff.",
-          "format": "iri-reference"
+          "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
         }
       }
     },
@@ -1015,18 +1007,16 @@
               ]
             },
             "url": {
-              "type": "string",
               "title": "URL",
               "description": "The url of the issue documentation as provided by the source.",
-              "format": "iri-reference"
+              "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
             }
           }
         },
         "references": {
           "type": "array",
           "items": {
-            "type": "string",
-            "format": "iri-reference"
+            "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
           },
           "title": "References",
           "description": "A collection of URL's for reference. Multiple URLs are allowed.",
@@ -1051,10 +1041,9 @@
           "description": "The name of the individual who performed the action."
         },
         "email": {
-          "type": "string",
-          "format": "idn-email",
           "title": "E-mail",
-          "description": "The email address of the individual who performed the action."
+          "description": "The email address of the individual who performed the action.",
+          "$ref": "#/$defs/RFC_6531/$defs/internationalized-email"
         }
       }
     },
@@ -1228,9 +1217,8 @@
                   "description": "A description of the custom unit system."
                 },
                 "url": {
-                  "type": "string",
-                  "format": "iri-reference",
-                  "description": "URL of the specification or registry that defines the unit system."
+                  "description": "URL of the specification or registry that defines the unit system.",
+                  "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
                 }
               }
             }
@@ -1243,10 +1231,9 @@
           "description": "The code of the unit in the unit system."
         },
         "url": {
-          "type": "string",
-          "format": "iri-reference",
           "title": "URL",
-          "description": "URL of the definition of the unit."
+          "description": "URL of the definition of the unit.",
+          "$ref": "#/$defs/RFC_3987/$defs/iri-reference"
         }
       },
       "allOf": [
@@ -1290,8 +1277,7 @@
           "then": {
             "properties": {
               "code": {
-                "type": "string",
-                "format": "iri"
+                "$ref": "#/$defs/RFC_3987/$defs/iri"
               }
             }
           }
@@ -1467,6 +1453,84 @@
           "type": "string",
           "pattern": "^[A-Z]{3}$",
           "examples": [ "EUR", "USD", "JPY" ]
+        }
+      }
+    },
+    "RFC_5321": {
+      "title": "RFC 5321",
+      "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+      "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
+      "$defs": {
+        "email": {
+          "title": "Email",
+          "description": "A valid Internet email address as defined by the \"Mailbox\" ABNF rule in [RFC 5321](https://www.rfc-editor.org/info/rfc5321/) section 4.1.2.",
+          "type": "string",
+          "format": "email",
+          "examples": [
+            "firstname.lastname@example.com",
+            "john+tag@example.com",
+            "peter.mueller@example.com"
+          ]
+        }
+      }
+    },
+    "RFC_6531": {
+      "title": "RFC 6531",
+      "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+      "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
+      "$defs": {
+        "internationalized-email": {
+          "title": "Internationalized Email",
+          "description": "A valid Internet email address as defined by the extended \"Mailbox\" ABNF rule in [RFC 6531](https://www.rfc-editor.org/info/rfc6531/) section 3.3.",
+          "type": "string",
+          "format": "idn-email",
+          "examples": [
+            "firstname.lastname@example.com",
+            "john+tag@example.com",
+            "peter.müller@example.com",
+            "用户@example.com",
+            "почта@пример.рф",
+            "δοκιμή@café.example",
+            "日本語@example.com"
+          ]
+        }
+      }
+    },
+    "RFC_3986": {
+      "title": "RFC 3986",
+      "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+      "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
+      "$defs": {
+        "uri": {
+          "title": "URI",
+          "description": "A valid URI, according to [RFC 3986](https://www.rfc-editor.org/info/rfc3986/).",
+          "type": "string",
+          "format": "uri"
+        },
+        "uri-reference": {
+          "title": "URI Reference",
+          "description": "A valid URI Reference (either a URI or a relative URI reference), according to [RFC 3986](https://www.rfc-editor.org/info/rfc3986/).",
+          "type": "string",
+          "format": "uri-reference"
+        }
+      }
+    },
+    "RFC_3987": {
+      "title": "RFC 3987",
+      "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+      "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
+      "$defs": {
+        "iri": {
+          "title": "IRI",
+          "description": "A valid IRI, according to [RFC 3987](https://www.rfc-editor.org/info/rfc3987/).",
+          "type": "string",
+          "format": "iri"
+        },
+        "iri-reference": {
+          "title": "IRI Reference",
+          "description": "A valid IRI Reference (either an IRI or a relative IRI reference), according to [RFC 3987](https://www.rfc-editor.org/info/rfc3987/).",
+          "type": "string",
+          "format": "iri-reference"
         }
       }
     },
