@@ -1,9 +1,9 @@
 /**
  * CycloneDX Schema Linter - Description Oxford English Check
- * 
+ *
  * Validates that descriptions use Oxford English spelling.
  * Uses aspell with the en_GB-ize dictionary (British English with -ize endings).
- * 
+ *
  * @license Apache-2.0
  */
 
@@ -36,16 +36,16 @@ class DescriptionOxfordEnglishCheck extends LintCheck {
       'Validates that descriptions use Oxford English spelling.',
       Severity.WARNING
     );
-    
+
     this.aspellPath = process.env.ASPELL_PATH || 'aspell';
   }
 
   async run(schema, rawContent, config = {}) {
     const issues = [];
-    
+
     // Collect all descriptions
     const descriptions = [];
-    
+
     traverseSchema(schema, (node, path, key, parent) => {
       if (key === 'description' && typeof node === 'string') {
         descriptions.push({ text: node, path });
@@ -57,44 +57,44 @@ class DescriptionOxfordEnglishCheck extends LintCheck {
         }
       }
     });
-    
+
     // Check each description with aspell
     for (const { text, path } of descriptions) {
       const aspellIssues = await this.checkWithAspell(text, path);
       issues.push(...aspellIssues);
     }
-    
+
     return issues;
   }
-  
+
   /**
    * Check text with aspell using Oxford English dictionary
    */
   async checkWithAspell(text, path) {
     const issues = [];
-    
+
     const cleanText = this.cleanTextForSpellCheck(text);
     if (!cleanText.trim()) return issues;
-    
+
     try {
       const misspellings = await this.runAspell(cleanText);
-      
+
       for (const { word, suggestions } of misspellings) {
         const lower = word.toLowerCase();
-        
+
         // Skip technical terms
         if (TECHNICAL_TERMS.has(lower)) continue;
-        
+
         // Skip words that look like technical terms
         if (this.looksLikeTechnicalTerm(word)) continue;
-        
+
         // Skip very short words
         if (word.length < 3) continue;
-        
+
         const suggestionText = suggestions.length > 0
           ? ` Suggestions: ${suggestions.slice(0, 3).join(', ')}`
           : '';
-        
+
         issues.push(this.createIssue(
           `Spelling: "${word}".${suggestionText}`,
           path,
@@ -109,10 +109,10 @@ class DescriptionOxfordEnglishCheck extends LintCheck {
         Severity.ERROR
       ));
     }
-    
+
     return issues;
   }
-  
+
   /**
    * Run aspell with Oxford English dictionary (en_GB-ize)
    */
@@ -123,26 +123,26 @@ class DescriptionOxfordEnglishCheck extends LintCheck {
         '-d', 'en_GB-ize',
         '--encoding=utf-8'
       ]);
-      
+
       let stdout = '';
       let stderr = '';
-      
+
       proc.stdout.on('data', (data) => { stdout += data; });
       proc.stderr.on('data', (data) => { stderr += data; });
-      
+
       proc.on('error', (err) => {
         reject(new Error(`Failed to spawn aspell: ${err.message}`));
       });
-      
+
       proc.on('close', (code) => {
         if (code !== 0 && stderr) {
           reject(new Error(stderr.trim()));
           return;
         }
-        
+
         const misspellings = [];
         const lines = stdout.split('\n');
-        
+
         for (const line of lines) {
           if (line.startsWith('&')) {
             const match = line.match(/^& (\S+) \d+ \d+: (.*)$/);
@@ -159,15 +159,15 @@ class DescriptionOxfordEnglishCheck extends LintCheck {
             }
           }
         }
-        
+
         resolve(misspellings);
       });
-      
+
       proc.stdin.write(text);
       proc.stdin.end();
     });
   }
-  
+
   /**
    * Clean text for spell checking
    */
@@ -182,7 +182,7 @@ class DescriptionOxfordEnglishCheck extends LintCheck {
       .replace(/\b\d+\b/g, ' ')                  // Numbers
       .replace(/[^\w\s'-]/g, ' ');               // Non-word characters
   }
-  
+
   /**
    * Check if a word looks like a technical term
    */
