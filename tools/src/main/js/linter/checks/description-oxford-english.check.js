@@ -19,7 +19,7 @@ const TECHNICAL_TERMS = new Set([
   'aes', 'rsa', 'ecdsa', 'eddsa', 'sha', 'hmac', 'pqc', 'kyber', 'dilithium',
   'sphincs', 'falcon', 'ntru', 'fips', 'oid', 'pkcs', 'jwt', 'jws', 'jwe',
   'iso', 'ietf', 'rfc', 'owasp', 'spdx', 'cisa', 'ntia', 'wipo',
-  'json', 'xml', 'yaml', 'html', 'api', 'url', 'uri', 'urn', 'uuid', 'guid',
+  'json', 'xml', 'yaml', 'html', 'api', 'url', 'uri', `iri`, 'urn', 'uuid', 'guid',
   'http', 'https', 'ftp', 'ssh', 'tls', 'ssl', 'utf', 'ascii',
   'ml', 'ai', 'llm', 'nlp', 'cnn', 'rnn', 'onnx',
   'cve', 'cwe', 'cvss', 'epss', 'ssvc'
