@@ -427,11 +427,9 @@
           "examples": ["Contact name"]
         },
         "email": {
-          "type": "string",
-          "format": "idn-email",
           "title": "Email Address",
           "description": "The email address of the contact.",
-          "examples": ["firstname.lastname@example.com"]
+          "$ref": "#/$defs/RFC_6531/$defs/internationalized-email"
         },
         "phone": {
           "type": "string",
@@ -1036,10 +1034,9 @@
           "description": "The name of the individual who performed the action."
         },
         "email": {
-          "type": "string",
-          "format": "idn-email",
           "title": "E-mail",
-          "description": "The email address of the individual who performed the action."
+          "description": "The email address of the individual who performed the action.",
+          "$ref": "#/$defs/RFC_6531/$defs/internationalized-email"
         }
       }
     },
@@ -1448,6 +1445,46 @@
           "type": "string",
           "pattern": "^[A-Z]{3}$",
           "examples": [ "EUR", "USD", "JPY" ]
+        }
+      }
+    },
+    "RFC_5321": {
+      "title": "RFC 5321",
+      "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+      "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
+      "$defs": {
+        "email": {
+          "title": "Email",
+          "description": "A valid Internet email address as defined by the \"Mailbox\" ABNF rule in [RFC 5321](https://www.rfc-editor.org/info/rfc5321/) section 4.1.2.",
+          "type": "string",
+          "format": "email",
+          "examples": [
+            "firstname.lastname@example.com",
+            "john+tag@example.com",
+            "peter.mueller@example.com"
+          ]
+        }
+      }
+    },
+    "RFC_6531": {
+      "title": "RFC 6531",
+      "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+      "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
+      "$defs": {
+        "internationalized-email": {
+          "title": "Internationalized Email",
+          "description": "A valid Internet email address as defined by the extended \"Mailbox\" ABNF rule in [RFC 6531](https://www.rfc-editor.org/info/rfc6531/) section 3.3.",
+          "type": "string",
+          "format": "idn-email",
+          "examples": [
+            "firstname.lastname@example.com",
+            "john+tag@example.com",
+            "peter.müller@example.com",
+            "用户@example.com",
+            "почта@пример.рф",
+            "δοκιμή@café.example",
+            "日本語@example.com"
+          ]
         }
       }
     },
