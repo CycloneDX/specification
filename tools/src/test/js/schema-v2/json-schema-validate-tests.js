@@ -14,7 +14,8 @@ import Ajv2020 from "ajv/dist/2020.js"
 import draft7MetaSchema from "ajv/dist/refs/json-schema-draft-07.json" with {type: "json"};
 import addFormats from 'ajv-formats'
 import addFormats2019 from 'ajv-formats-draft2019'
-import {glob} from 'glob'
+
+import {requiredFiles} from './_helpers.js'
 
 
 const _thisDir = dirname(fileURLToPath(import.meta.url))
@@ -71,7 +72,7 @@ const [spdxSchema, cryptoDefsSchema, behaviorTaxonomySchema, schemas, schemaModu
     Promise.all(schemaFiles.map(
         f => readFile(f, 'utf-8').then(s => [f, JSON.parse(s)])
     )),
-    testBundledOnly ? [] : glob(join(schemaModulesDir, schemaGlob)).then(fs => Promise.all(fs.map(
+    testBundledOnly ? [] : requiredFiles(schemaModulesDir, schemaGlob).then(fs => Promise.all(fs.map(
         f => readFile(f, 'utf-8').then(s => [f, JSON.parse(s)])
     )))
 ])
