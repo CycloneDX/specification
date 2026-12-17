@@ -8,7 +8,7 @@
   "$defs": {
     "timestamp": {
       "title": "Timestamp",
-      "description": "An RFC 3339 UTC timestamp using Zulu time, ending with `\"Z\"`. The format shall be `YYYY-MM-DDTHH:MM:SSZ` or include optional fractional seconds, e.g., `YYYY-MM-DDTHH:MM:SS.sssZ`. Without fractional seconds, the decimal point shall not be present. Offsets such as `\"+00:00\"` are not allowed.",
+      "description": "An [IETF RFC 3339](https://www.rfc-editor.org/info/rfc3339/) UTC timestamp using Zulu time, ending with `\"Z\"`. The format shall be `YYYY-MM-DDTHH:MM:SSZ` or include optional fractional seconds, e.g., `YYYY-MM-DDTHH:MM:SS.sssZ`. Without fractional seconds, the decimal point shall not be present. Offsets such as `\"+00:00\"` are not allowed.",
       "$comment": "Normative source: ITU-T X.590 clause 6.1. The `date-time` format is kept next to the pattern on purpose: the pattern only checks the shape, while the format also checks, on a best-effort basis, that the date exists, such as February 29 only in leap years.",
       "type": "string",
       "format": "date-time",
@@ -25,7 +25,7 @@
         "withMilliseconds": {
           "$comment": "Internal helper for timestamp. Not part of the public schema API, do not reference externally; may change without notice. The `date-time` format is kept next to the pattern on purpose: the pattern only checks the shape, while the format also checks, on a best-effort basis, that the date exists, such as February 29 only in leap years.",
           "title": "Timestamp with Milliseconds",
-          "description": "An RFC 3339 UTC timestamp with millisecond precision and using Zulu time, ending with `\"Z\"`. The format shall be `YYYY-MM-DDTHH:MM:SS.sssZ`, with exactly three digits of fractional seconds.",
+          "description": "An [IETF RFC 3339](https://www.rfc-editor.org/info/rfc3339/) UTC timestamp with millisecond precision and using Zulu time, ending with `\"Z\"`. The format shall be `YYYY-MM-DDTHH:MM:SS.sssZ`, with exactly three digits of fractional seconds.",
           "type": "string",
           "format": "date-time",
           "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9][0-9][0-9]Z$",
@@ -38,7 +38,7 @@
     },
     "identifier": {
       "title": "Identifier",
-      "description": "A Universally Unique Identifier (UUID) conformant with RFC 4122. Used to uniquely identify a signature object. Signatures sharing the same `id` are treated as versions of the same logical signature, differentiated by their `modified` timestamp.",
+      "description": "A Universally Unique Identifier (UUID) conformant with [IETF RFC 4122](https://www.rfc-editor.org/info/rfc4122/). Used to uniquely identify a signature object. Signatures sharing the same `id` are treated as versions of the same logical signature, differentiated by their `modified` timestamp.",
       "$comment": "Normative source: ITU-T X.590 clause 6.1",
       "type": "string",
       "format": "uuid",
@@ -63,7 +63,7 @@
     },
     "algorithmVocabulary": {
       "title": "Signature Algorithm Type Vocabulary (signature-algorithm-type-ov)",
-      "description": "NOTE – At the time of this writing quantum safe algorithms could come from those defined in XMSS [IETF RFC 8391] section 5.3 or LMS [IETF RFC 8554] section 5.1 and other algorithms could come from those defined in JWA [IETF RFC 7518] section 3.1 or [IETF RFC 8037] section 3.1 (see the table below for a list of values from those RFCs). While JWA [IETF RFC 7518] section 3.1 defines the following symmetric algorithms: HS256, HS384, and HS512, these algorithms SHOULD NOT be used. If one of these three symmetric algorithms is used, the sharing and transmission of those keys is out of scope for this Recommendation.",
+      "description": "NOTE – At the time of this writing quantum safe algorithms could come from those defined in XMSS [IETF RFC 8391](https://www.rfc-editor.org/info/rfc8391/) section 5.3 or LMS [IETF RFC 8554](https://www.rfc-editor.org/info/rfc8554/) section 5.1 and other algorithms could come from those defined in JWA [IETF RFC 7518](https://www.rfc-editor.org/info/rfc7518/) section 3.1 or [IETF RFC 8037](https://www.rfc-editor.org/info/rfc8037/) section 3.1 (see the table below for a list of values from those RFCs). While JWA [IETF RFC 7518](https://www.rfc-editor.org/info/rfc7518/) section 3.1 defines the following symmetric algorithms: HS256, HS384, and HS512, these algorithms SHOULD NOT be used. If one of these three symmetric algorithms is used, the sharing and transmission of those keys is out of scope for this Recommendation.",
       "$comment": "Normative source: ITU-T X.590 clause 6.2.2 and Table 1",
       "enum": [
         "XMSS-SHA2_10_256",
@@ -116,18 +116,18 @@
     },
     "publicCertChain": {
       "title": "Public Certificate Chain",
-      "description": "This property contains a public key certificate for the algorithm selected in the `algorithm` property and MUST follow the requirements defined in section 4.7 of [IETF RFC 7517] as quoted here. This property \"contains a chain (X.509 certificate chain) of one or more PKIX certificates [IETF RFC 5280]. The certificate chain is represented as a JSON array of certificate value strings. Each string in the array is a base64-encoded (section 4 of [IETF RFC 4648] – not base64URL.encoded) DER [b-ITU-T X.690] PKIX certificate value. The PKIX certificate containing the key value MUST be the first certificate. This MAY be followed by additional certificates, with each subsequent certificate being the one used to certify the previous one. The key in the first certificate MUST match the public key.\" This property is called `\"x5c\"` in section 4.7 of [IETF RFC 7517].",
+      "description": "This property contains a public key certificate for the algorithm selected in the `algorithm` property and MUST follow the requirements defined in section 4.7 of [IETF RFC 7517](https://www.rfc-editor.org/info/rfc7517/) as quoted here. This property \"contains a chain of one or more PKIX certificates [[RFC5280](https://www.rfc-editor.org/info/rfc5280/)]. The certificate chain is represented as a JSON array of certificate value strings. Each string in the array is a base64-encoded ([Section 4 of [RFC4648]](https://www.rfc-editor.org/info/rfc4648/#section-4) -- not base64url-encoded) DER [[ITU.X690.1994](https://www.rfc-editor.org/info/rfc7517/#ref-ITU.X690.1994)] PKIX certificate value. The PKIX certificate containing the key value MUST be the first certificate. This MAY be followed by additional certificates, with each subsequent certificate being the one used to certify the previous one. The key in the first certificate MUST match the public key [...]\". This property is called `\"x5c\"` in section 4.7 of [IETF RFC 7517](https://www.rfc-editor.org/info/rfc7517/).",
       "$comment": "Normative source: ITU-T X.590 clause 6.2.1",
       "type": "array",
       "items": {
         "type": "string",
-        "description": "Base64-encoded (standard, not base64URL) DER-encoded PKIX certificate value (RFC 5280)."
+        "description": "Base64-encoded (standard, not base64URL) DER-encoded PKIX certificate value ([IETF RFC 5280](https://www.rfc-editor.org/info/rfc5280/))."
       },
       "minItems": 1
     },
     "certUrl": {
       "title": "Certificate URL",
-      "description": "This property contains a uniform resource identifier (URI) [IETF RFC 3986] that refers to a resource for an X.509 public key certificate or certificate chain [IETF RFC 5280] for the algorithm selected in the `algorithm` property and MUST follow the requirements defined in section 4.6 of [IETF RFC 7517] as quoted here. \"The identified resource MUST provide a representation of the certificate or certificate chain that conforms to RFC 5280 [IETF RFC 5280] in PEM-encoded form, with each certificate delimited as specified in section 6.1 of RFC 4945 [IETF RFC 4945]. The key in the first certificate MUST match the public key. The protocol used to acquire the resource MUST provide integrity protection; an HTTP GET request to retrieve the certificate MUST use TLS [IETF RFC 2818] [IETF RFC 5246]; the identity of the server MUST be validated, as per section 6 of RFC 6125 [IETF RFC 6125].\" This property is called `\"x5u\"` in section 4.6 of [IETF RFC 7517].",
+      "description": "This property contains a uniform resource identifier (URI) [IETF RFC 3986](https://www.rfc-editor.org/info/rfc3986/) that refers to a resource for an X.509 public key certificate or certificate chain [IETF RFC 5280](https://www.rfc-editor.org/info/rfc5280/) for the algorithm selected in the `algorithm` property and MUST follow the requirements defined in section 4.6 of [IETF RFC 7517](https://www.rfc-editor.org/info/rfc7517/) as quoted here. \"The identified resource MUST provide a representation of the certificate or certificate chain that conforms to [RFC 5280](https://www.rfc-editor.org/info/rfc5280/) [[RFC5280](https://www.rfc-editor.org/info/rfc5280/)] in PEM-encoded form, with each certificate delimited as specified in [Section 6.1 of RFC 4945](https://www.rfc-editor.org/info/rfc4945/#section-6.1) [[RFC4945](https://www.rfc-editor.org/info/rfc4945/)]. The key in the first certificate MUST match the public key [...]. The protocol used to acquire the resource MUST provide integrity protection; an HTTP GET request to retrieve the certificate MUST use TLS [[RFC2818](https://www.rfc-editor.org/info/rfc2818/)] [[RFC5246](https://www.rfc-editor.org/info/rfc5246/)]; the identity of the server MUST be validated, as per [Section 6 of RFC 6125](https://www.rfc-editor.org/info/rfc6125/#section-6) [[RFC6125](https://www.rfc-editor.org/info/rfc6125/)].\" This property is called `\"x5u\"` in section 4.6 of [IETF RFC 7517](https://www.rfc-editor.org/info/rfc7517/).",
       "$comment": "Normative source: ITU-T X.590 clause 6.2.1",
       "type": "string",
       "format": "uri",
@@ -138,7 +138,7 @@
     },
     "thumbprint": {
       "title": "Certificate Thumbprint",
-      "description": "This property contains a fingerprint of a public key or public key certificate for the algorithm selected in the `algorithm` property and MUST follow the requirements defined in section 4.9 of [IETF RFC 7517] as quoted here. This property \"is a base64URL.encoded SHA-256 thumbprint (a.k.a. digest, X.509 certificate SHA-256 thumbprint) of the DER encoding of an X.509 certificate [IETF RFC 5280]. Note that certificate thumbprints are also sometimes known as certificate fingerprints. The key in the certificate MUST match the public key.\" This property is called `\"x5t#S256\"` in section 4.9 of [IETF RFC 7517].",
+      "description": "This property contains a fingerprint of a public key or public key certificate for the algorithm selected in the `algorithm` property and MUST follow the requirements defined in section 4.9 of [IETF RFC 7517](https://www.rfc-editor.org/info/rfc7517/) as quoted here. This property \"is a base64url-encoded SHA-256 thumbprint (a.k.a. digest) of the DER encoding of an X.509 certificate [[RFC5280](https://www.rfc-editor.org/info/rfc5280/)]. Note that certificate thumbprints are also sometimes known as certificate fingerprints. The key in the certificate MUST match the public key [...]\". This property is called `\"x5t#S256\"` in section 4.9 of [IETF RFC 7517](https://www.rfc-editor.org/info/rfc7517/).",
       "$comment": "Normative source: ITU-T X.590 clause 6.2.1",
       "type": "string",
       "pattern": "^[A-Za-z0-9_-]{43}$",
