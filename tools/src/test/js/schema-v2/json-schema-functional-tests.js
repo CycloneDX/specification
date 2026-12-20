@@ -15,7 +15,7 @@ import draft7MetaSchema from "ajv/dist/refs/json-schema-draft-07.json" with {typ
 import addFormats from "ajv-formats"
 import addFormats2019 from "ajv-formats-draft2019"
 
-import {requiredFiles} from './_helpers.js'
+import {alphaSort, globFiles} from './_helpers.js'
 
 
 const _thisDir = dirname(fileURLToPath(import.meta.url))
@@ -78,7 +78,7 @@ const [spdxSchema, cryptoDefsSchema, behaviorTaxonomySchema, schemas, schemaModu
     Promise.all(schemaFiles.map(
         f => readFile(f, 'utf-8').then(s => [f, JSON.parse(s)])
     )),
-    testBundledOnly ? [] : requiredFiles(schemaModulesDir, schemaGlob).then(fs => Promise.all(fs.map(
+    testBundledOnly ? [] : globFiles(schemaModulesDir, schemaGlob).then(fs => Promise.all(fs.map(
         f => readFile(f, 'utf-8').then(s => [f, JSON.parse(s)])
     )))
 ])
@@ -117,8 +117,8 @@ function getAjv(bundled) {
 }
 
 const [validFiles, invalidFiles] = await Promise.all([
-    requiredFiles(testdataDir, 'valid-*.json'),
-    requiredFiles(testdataDir, 'invalid-*.json')
+    globFiles(testdataDir, 'valid-*.json').then(fs => Object.freeze(fs.sort(alphaSort))),
+    globFiles(testdataDir, 'invalid-*.json').then(fs => Object.freeze(fs.sort(alphaSort)))
 ])
 
 let errCnt = 0
