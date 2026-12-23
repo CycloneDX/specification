@@ -11,9 +11,7 @@ import {readFile, stat} from 'node:fs/promises'
 import {dirname, join, relative} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-import {glob} from 'glob'
-
-import {alphaSort} from './_helpers.js'
+import {alphaSort, globFiles} from './_helpers.js'
 
 
 const _thisDir = dirname(fileURLToPath(import.meta.url))
@@ -48,7 +46,7 @@ console.debug('DEBUG | schemaModulesDir = ', schemaModulesDir);
 const schemaFiles = Object.freeze([
     // test only the source schema, not the bundled for now ...
     join(schemaDir, `cyclonedx-${testschemaVersion}.schema.json`),
-    ...(await glob(join(schemaDir, `modules`, schemaGlob))).sort(alphaSort)
+    ...await globFiles(schemaModulesDir, schemaGlob).then(fs => fs.sort(alphaSort))
 ])
 for (const schemaFile of schemaFiles) {
     if (!await stat(schemaFile).then(s => s.isFile()).catch(() => false)) {
