@@ -35,7 +35,7 @@ export async function loadAllChecks() {
 }
 
 // Export individual check modules for registration and direct access if needed
-export * from './cdx2-reftype-usage.check.js';
+export * from './cdx2-refidtype-usage.check.js';
 export * from './const-enum-no-type.check.js';
 export * from './description-full-stop.check.js';
 export * from './description-oxford-english.check.js';
@@ -58,4 +58,5 @@ export * from './schema-draft.check.js';
 export * from './schema-id-filepath.check.js';
 export * from './schema-id-pattern.check.js';
 export * from './schema-ref-best-practice.check.js';
+export * from './schema-ref-no-externals.check.js';
 export * from './title-formatting.check.js';

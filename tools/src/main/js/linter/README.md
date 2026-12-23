@@ -43,7 +43,7 @@ node cli.js schema.json
 
 | Check | Description |
 |-------|-------------|
-| `cdx2-reftype-usage` | CycloneDX-specific: `bom-ref` properties must `$ref` the shared `refType` definition; nothing else may reference `refType` (except `refLinkType`, which inherits from it) |
+| `cdx2-refidtype-usage` | CycloneDX-specific: `refId` properties must `$ref` the shared `refIdType` definition; nothing else may reference `refIdType` (except `refLinkType`, which inherits from it) |
 | `const-enum-no-type` | Objects declaring `const` or `enum` must not also declare `type`. | 
 | `description-full-stop` | Descriptions must end with a full stop |
 | `description-oxford-english` | Descriptions must use Oxford English spelling (British with -ize) |
@@ -66,6 +66,7 @@ node cli.js schema.json
 | `schema-id-filepath` | Validates `$id` property matches the expected file path |
 | `schema-id-pattern` | Validates `$id` matches CycloneDX URL pattern |
 | `schema-ref-best-practice` | `$ref` usage must follow JSON Schema best practice: is string value, not absolute references, same-file references start with `#`, and no non-annotation siblings alongside `$ref`exist |
+| `schema-ref-no-externals` | `$ref` must not reference files outside the schema's directory: relative references must not contain `..`; schemas elsewhere are referenced by their `$id` (`http://` or `https://`) |
 | `title-formatting` | Titles must use sentence case |
 
 ## Configuration

@@ -1,12 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cyclonedx.org/schema/2.0/modules/cyclonedx-certification-2.0.schema.json",
-  "type": "null",
+  "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
   "title": "CycloneDX Certification Module",
   "$comment" : "OWASP CycloneDX is an Ecma International standard (ECMA-424) developed in collaboration between the OWASP Foundation and Ecma Technical Committee 54 (TC54). The standard is published under a royalty-free patent policy. This JSON schema is the reference implementation and is licensed under the Apache License 2.0.",
   "$defs": {
     "certifications": {
       "type": "array",
+      "uniqueItems": true,
       "title": "Certifications",
       "description": "Certifications held by or applicable to the subject.",
       "items": { "$ref": "#/$defs/certification" }
@@ -18,10 +19,10 @@
       "required": [ "standard" ],
       "additionalProperties": false,
       "properties": {
-        "bom-ref": {
-          "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refType",
-          "title": "BOM Reference",
-          "description": "An optional identifier that can be used to reference the certification from elsewhere. Every bom-ref shall be unique within the containing instance. The value should not start with the prefix `urn:cdx:` to avoid conflicts with BOM-Link identifiers."
+        "refId": {
+          "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refIdType",
+          "title": "Reference Identifier",
+          "description": "An identifier that can be used to reference the certification from elsewhere. Every `refId` shall be unique within the containing instance."
         },
         "standard": {
           "type": "string",
@@ -38,19 +39,17 @@
         "issuer": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/refLinkType",
           "title": "Issuer",
-          "description": "Reference using bom-link or bom-ref to the party that issued the certification. Typically a certification body, accreditation organization, or regulatory authority."
+          "description": "Reference using bom-link or `refId` to the party that issued the certification. Typically a certification body, accreditation organization, or regulatory authority."
         },
         "issuedDate": {
-          "type": "string",
-          "format": "date",
           "title": "Issued Date",
-          "description": "Date on which the certification was issued."
+          "description": "Date on which the certification was issued.",
+          "$ref": "cyclonedx-common-2.0.schema.json#/$defs/RFC_3339/$defs/full-date"
         },
         "expirationDate": {
-          "type": "string",
-          "format": "date",
           "title": "Expiration Date",
-          "description": "Date on which the certification expires or requires renewal."
+          "description": "Date on which the certification expires or requires renewal.",
+          "$ref": "cyclonedx-common-2.0.schema.json#/$defs/RFC_3339/$defs/full-date"
         },
         "scope": {
           "type": "string",
@@ -58,10 +57,19 @@
           "description": "Description of the activities, facilities, products, services, or operations covered by the certification."
         },
         "jurisdiction": {
-          "type": "string",
           "title": "Jurisdiction",
-          "description": "ISO 3166-1 alpha-2 country code, ISO 3166-2 subdivision, or supranational identifier such as `EU`, where the certification applies.",
-          "examples": [ "US", "EU", "GB", "AU", "US-CA" ]
+          "description": "[ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-1 alpha-2 country code, or [ISO 3166](https://www.iso.org/iso-3166-country-codes.html)-2 country subdivision code, or supranational identifier such as `\"EU\"`, where the certification applies.",
+          "$comment": "The supranational-identifier branch accepts every value the ISO 3166 branch accepts, so the ISO 3166 branch adds no validation constraint. It is listed for documentation and tooling purposes only, to signal the preferred value format.",
+          "anyOf": [
+            { "$ref": "cyclonedx-common-2.0.schema.json#/$defs/countryOrCountrySubdivision" },
+            {
+              "type": "string",
+              "title": "Supranational identifier",
+              "description": "Supranational identifier such as `\"EU\"` for European Union.",
+              "minLength": 2,
+              "examples": [ "EU" ]
+            }
+          ]
         },
         "level": {
           "type": "string",
@@ -70,16 +78,15 @@
           "examples": [ "EAL4+", "Level 2", "Class B" ]
         },
         "url": {
-          "type": "string",
-          "format": "iri-reference",
           "title": "URL",
-          "description": "URL to the certificate record, filing, or supporting documentation."
+          "description": "URL to the certificate record, filing, or supporting documentation.",
+          "$ref": "cyclonedx-common-2.0.schema.json#/$defs/RFC_3987/$defs/iri-reference"
         },
         "relatedClaims": {
           "type": "array",
           "uniqueItems": true,
           "title": "Related Claims",
-          "description": "References using bom-link or bom-ref to CycloneDX Attestations (CDXA) claims that substantiate the certification, such as the claims, evidence, and counter evidence assembled during the conformity assessment.",
+          "description": "References using bom-link or `refId` to CycloneDX Attestations (CDXA) claims that substantiate the certification, such as the claims, evidence, and counter evidence assembled during the conformity assessment.",
           "items": {
             "anyOf": [
               {
@@ -95,6 +102,22 @@
         },
         "properties": {
           "$ref": "cyclonedx-common-2.0.schema.json#/$defs/properties"
+        }
+      }
+    },
+    "certificationReference": {
+      "type": "object",
+      "title": "Certification Reference",
+      "description": "A reference to a certification defined elsewhere, such as in the definitions or in another document via BOM-Link. A reference includes the referenced certification exactly as defined: every position that references the same certification includes an identical certification.",
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "title": "Reference",
+          "description": "Reference using bom-link or `refId` to the certification.",
+          "$ref": "cyclonedx-common-2.0.schema.json#/$defs/elementLink"
         }
       }
     }
