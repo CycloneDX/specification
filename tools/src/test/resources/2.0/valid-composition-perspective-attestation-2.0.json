@@ -1,0 +1,113 @@
+{
+  "$schema": "https://cyclonedx.org/schema/2.0/cyclonedx-2.0.schema.json",
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69bca",
+  "version": 1,
+  "inventories": [
+    {
+      "subject": {
+        "refId": "acme-portal",
+        "type": "application",
+        "name": "Acme Portal",
+        "version": "4.0"
+      },
+      "components": [
+        {
+          "refId": "pkg:npm/acme-ui@2.1.0",
+          "type": "library",
+          "name": "acme-ui",
+          "version": "2.1.0"
+        }
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "refId": "acme-internal-review",
+      "name": "Acme Internal Review",
+      "mappings": [
+        {
+          "refId": "air-vulnerabilities",
+          "expression": "$.vulnerabilities",
+          "relevance": "required"
+        }
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "refId": "cov-ml",
+      "select": "$.inventories[*].components",
+      "subjects": [
+        "acme-portal"
+      ],
+      "filter": {
+        "expression": "$[?@.type == 'machine-learning-model']"
+      },
+      "aggregate": "complete"
+    },
+    {
+      "refId": "cov-vulns",
+      "select": "$.vulnerabilities",
+      "subjects": [
+        "acme-portal"
+      ],
+      "aggregate": "complete"
+    }
+  ],
+  "declarations": {
+    "claims": [
+      {
+        "refId": "claim-ml",
+        "target": "acme-portal",
+        "predicate": "Machine-learning models are covered as the procurement perspective requires.",
+        "evidence": [
+          "cov-ml"
+        ]
+      },
+      {
+        "refId": "claim-vulns",
+        "target": "acme-portal",
+        "predicate": "The vulnerability disclosure is complete, as the internal review perspective requires.",
+        "evidence": [
+          "cov-vulns"
+        ]
+      },
+      {
+        "refId": "claim-upstream",
+        "target": "urn:cdx:3e671687-395b-41f5-a30f-a58921a69b79/1#acme-gateway",
+        "predicate": "The gateway described in the buyer's document is covered by this assessment.",
+        "evidence": [
+          "cov-vulns"
+        ]
+      }
+    ],
+    "attestations": [
+      {
+        "summary": "Coverage conformance for the procurement and internal review perspectives.",
+        "map": [
+          {
+            "requirement": "urn:cdx:3e671687-395b-41f5-a30f-a58921a69b79/1#pm-ml-models",
+            "claims": [
+              "claim-ml"
+            ],
+            "conformance": {
+              "score": 1
+            }
+          },
+          {
+            "requirement": "air-vulnerabilities",
+            "claims": [
+              "claim-vulns",
+              "claim-upstream"
+            ],
+            "conformance": {
+              "score": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

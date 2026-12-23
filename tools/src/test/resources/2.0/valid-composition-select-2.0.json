@@ -1,0 +1,76 @@
+{
+  "$schema": "https://cyclonedx.org/schema/2.0/cyclonedx-2.0.schema.json",
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69bc8",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-11T00:00:00Z"
+  },
+  "definitions": {
+    "parties": [
+      {
+        "refId": "acme",
+        "roles": [
+          {
+            "role": "supplier"
+          }
+        ],
+        "organization": {
+          "name": "Acme, Inc."
+        }
+      }
+    ],
+    "components": [
+      {
+        "refId": "pkg:npm/acme-log@1.2.0",
+        "type": "library",
+        "name": "acme-log",
+        "version": "1.2.0"
+      }
+    ]
+  },
+  "compositions": [
+    {
+      "select": "$",
+      "fields": [
+        "/metadata/timestamp",
+        "$.metadata.parties[?@.roles[?@.role == 'author']]"
+      ],
+      "aggregate": "complete"
+    },
+    {
+      "select": "$.metadata.tools",
+      "aggregate": "not-assessed"
+    },
+    {
+      "select": "$.definitions.components",
+      "filter": {
+        "expression": "$[?@.type == 'library']"
+      },
+      "aggregate": "complete"
+    },
+    {
+      "select": "$.definitions.parties",
+      "fields": [
+        "/identifiers"
+      ],
+      "aggregate": "unknown"
+    },
+    {
+      "select": "$.inventories[*]..components",
+      "aggregate": "unknown"
+    },
+    {
+      "select": "$.threats.threats",
+      "aggregate": "complete"
+    },
+    {
+      "roots": [
+        "urn:cdx:3e671687-395b-41f5-a30f-a58921a69b79/1"
+      ],
+      "select": "$.metadata.tools",
+      "aggregate": "complete"
+    }
+  ]
+}

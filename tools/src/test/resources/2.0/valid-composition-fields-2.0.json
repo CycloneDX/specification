@@ -1,0 +1,123 @@
+{
+  "$schema": "https://cyclonedx.org/schema/2.0/cyclonedx-2.0.schema.json",
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69bc6",
+  "version": 1,
+  "definitions": {
+    "components": [
+      {
+        "refId": "pkg:npm/acme-log@1.2.0",
+        "type": "library",
+        "name": "acme-log",
+        "version": "1.2.0"
+      },
+      {
+        "refId": "pkg:npm/acme-config@0.9.0",
+        "type": "library",
+        "name": "acme-config",
+        "version": "0.9.0"
+      }
+    ]
+  },
+  "inventories": [
+    {
+      "subject": {
+        "refId": "acme-portal",
+        "type": "application",
+        "name": "Acme Portal",
+        "version": "4.0"
+      },
+      "components": [
+        {
+          "refId": "pkg:npm/acme-ui@2.1.0",
+          "type": "library",
+          "name": "acme-ui",
+          "version": "2.1.0"
+        },
+        {
+          "ref": "pkg:npm/acme-log@1.2.0"
+        },
+        {
+          "refId": "acme-signing-key",
+          "type": "cryptographic-asset",
+          "name": "Acme Release Signing Key"
+        }
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "select": "$.inventories[*].components",
+      "subjects": [
+        "acme-portal"
+      ],
+      "aggregate": "complete"
+    },
+    {
+      "select": "$..components",
+      "filter": {
+        "expression": "$[?@.type == 'library' || @.type == 'framework']"
+      },
+      "fields": [
+        "/hashes",
+        "/licenses",
+        "/identifiers"
+      ],
+      "aggregate": "complete"
+    },
+    {
+      "select": "$..components",
+      "fields": [
+        "$.parties[?@.roles[?@.role == 'supplier']]"
+      ],
+      "aggregate": "not-assessed"
+    },
+    {
+      "roots": [
+        "pkg:npm/acme-ui@2.1.0",
+        "pkg:npm/acme-log@1.2.0"
+      ],
+      "select": "$",
+      "fields": [
+        "$.parties[?@.roles[?@.role == 'supplier']]"
+      ],
+      "aggregate": "complete"
+    },
+    {
+      "roots": [
+        "pkg:npm/acme-config@0.9.0"
+      ],
+      "select": "$",
+      "fields": [
+        "/hashes"
+      ],
+      "aggregate": "not-specified"
+    },
+    {
+      "select": "$..components",
+      "filter": {
+        "expression": "$[?@.type == 'cryptographic-asset']"
+      },
+      "fields": [
+        "/cryptoProperties"
+      ],
+      "aggregate": "redacted"
+    },
+    {
+      "select": "$.vulnerabilities",
+      "fields": [
+        "/ratings",
+        "/weaknesses"
+      ],
+      "aggregate": "not-assessed"
+    },
+    {
+      "select": "$..licenses",
+      "fields": [
+        "/text"
+      ],
+      "aggregate": "complete"
+    }
+  ]
+}

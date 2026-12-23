@@ -1,0 +1,101 @@
+{
+  "$schema": "https://cyclonedx.org/schema/2.0/cyclonedx-2.0.schema.json",
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69bce",
+  "version": 1,
+  "inventories": [
+    {
+      "subject": {
+        "refId": "acme-portal",
+        "type": "application",
+        "name": "Acme Portal",
+        "version": "4.0"
+      },
+      "components": []
+    },
+    {
+      "subject": {
+        "refId": "acme-gateway",
+        "type": "device",
+        "name": "Acme Gateway",
+        "version": "2.1"
+      },
+      "components": []
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "refId": "vuln-1",
+      "id": "CVE-2026-0001",
+      "source": {
+        "name": "NVD"
+      },
+      "ratings": [
+        {
+          "source": {
+            "name": "NVD"
+          },
+          "method": "CVSSv31",
+          "score": 7.5,
+          "severity": "high"
+        },
+        {
+          "source": {
+            "name": "Acme Security Advisories"
+          },
+          "method": "CVSSv4",
+          "score": 5.9,
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "acme-portal"
+        }
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "select": "$.vulnerabilities",
+      "subjects": [
+        "acme-portal"
+      ],
+      "filter": {
+        "expression": "$[?@.ratings[?@.source.name == 'NVD' && (@.severity == 'critical' || @.severity == 'high')]]"
+      },
+      "aggregate": "complete"
+    },
+    {
+      "select": "$.vulnerabilities",
+      "subjects": [
+        "acme-portal"
+      ],
+      "filter": {
+        "expression": "$[?@.ratings[?@.source.name == 'NVD' && (@.severity == 'medium' || @.severity == 'low' || @.severity == 'info' || @.severity == 'none' || @.severity == 'unknown')]]"
+      },
+      "aggregate": "not-assessed"
+    },
+    {
+      "select": "$.vulnerabilities",
+      "subjects": [
+        "acme-gateway"
+      ],
+      "filter": {
+        "expression": "$[?@.ratings[?(@.method == 'CVSSv31' || @.method == 'CVSSv4') && @.severity == 'critical'] && @.source.name == 'NVD']"
+      },
+      "aggregate": "complete"
+    },
+    {
+      "select": "$.vulnerabilities",
+      "subjects": [
+        "acme-gateway"
+      ],
+      "filter": {
+        "expression": "$[?@.ratings[?@.method.name == 'Acme Risk Score' && (@.severity == 'critical' || @.severity == 'high')] && @.ratings[?@.method == 'EPSS' && @.measures[?@.name == 'probability' && @.value >= 0.1]]]"
+      },
+      "aggregate": "incomplete"
+    }
+  ]
+}

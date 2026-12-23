@@ -1,0 +1,82 @@
+{
+  "$schema": "https://cyclonedx.org/schema/2.0/cyclonedx-2.0.schema.json",
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69bcc",
+  "version": 1,
+  "inventories": [
+    {
+      "subject": {
+        "refId": "acme-portal",
+        "type": "application",
+        "name": "Acme Portal",
+        "version": "4.0"
+      },
+      "components": []
+    }
+  ],
+  "definitions": {
+    "requirements": [
+      {
+        "refId": "req-local",
+        "name": "Internal coverage review"
+      }
+    ]
+  },
+  "compositions": [
+    {
+      "refId": "cov-vulns",
+      "select": "$.vulnerabilities",
+      "subjects": [
+        "acme-portal"
+      ],
+      "aggregate": "complete"
+    }
+  ],
+  "declarations": {
+    "claims": [
+      {
+        "refId": "claim-1",
+        "target": "acme-portal",
+        "predicate": "The vulnerability disclosure is complete.",
+        "evidence": [
+          "cov-vulns"
+        ]
+      }
+    ],
+    "attestations": [
+      {
+        "summary": "Conformance to local and published requirements.",
+        "map": [
+          {
+            "requirement": "urn:cdx:3e671687-395b-41f5-a30f-a58921a69b79/1#procurement-minimum",
+            "claims": [
+              "claim-1"
+            ],
+            "conformance": {
+              "score": 0.5
+            }
+          },
+          {
+            "requirement": "urn:cdx:3e671687-395b-41f5-a30f-a58921a69b79/1#pm-vulnerabilities",
+            "claims": [
+              "claim-1"
+            ],
+            "conformance": {
+              "score": 1
+            }
+          },
+          {
+            "requirement": "req-local",
+            "claims": [
+              "claim-1"
+            ],
+            "conformance": {
+              "score": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
