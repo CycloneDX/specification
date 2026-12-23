@@ -4751,7 +4751,30 @@
             "basis",
             "distribution"
           ],
+          "dependentRequired": {
+            "value": [
+              "unit"
+            ],
+            "unit": [
+              "value"
+            ]
+          },
           "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Value",
+              "description": "The total quantity of the subject to which the origin distribution applies, expressed in the specified unit. When present, a unit shall also be present.",
+              "examples": [
+                12.5,
+                2500
+              ]
+            },
+            "unit": {
+              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/unitOfMeasure",
+              "title": "Unit",
+              "description": "The unit of measure in which the value is expressed. When present, a value shall also be present."
+            },
             "stage": {
               "title": "Origin Stage",
               "description": "The lifecycle or transformation stage of the subject to which this origin applies. When omitted, the origin describes the subject as a whole.",
@@ -4887,6 +4910,120 @@
               "description": "Reference to the party that performed this stage of origin for this share of the distribution, such as the smelter that melted a material or the organization that developed a software component. Entries in a distribution may repeat a region in order to attribute shares to different parties."
             }
           }
+        },
+        "unitOfMeasure": {
+          "title": "Unit of Measure",
+          "description": "A unit of measure, either drawn from the predefined set or defined as a custom unit.",
+          "oneOf": [
+            {
+              "title": "Predefined Unit",
+              "description": "A unit of measure drawn from the predefined set.",
+              "enum": [
+                "count",
+                "mg",
+                "ct",
+                "g",
+                "kg",
+                "t",
+                "oz",
+                "lb",
+                "ozt",
+                "short-ton",
+                "long-ton",
+                "mL",
+                "cm3",
+                "L",
+                "m3",
+                "fl-oz-us",
+                "fl-oz-imp",
+                "gal-us",
+                "gal-imp",
+                "bbl",
+                "in3",
+                "ft3",
+                "yd3",
+                "mm",
+                "cm",
+                "m",
+                "km",
+                "in",
+                "ft",
+                "yd",
+                "mi",
+                "mm2",
+                "cm2",
+                "m2",
+                "in2",
+                "ft2",
+                "yd2"
+              ],
+              "meta:enum": {
+                "count": "A count of discrete items, commonly used for parts, devices, and other individually counted items.",
+                "mg": "Milligrams, commonly used for trace substances and small material quantities.",
+                "ct": "Metric carats of 200 milligrams, commonly used for diamond and gemstone quantities.",
+                "g": "Grams, commonly used for material quantities in parts and small lots.",
+                "kg": "Kilograms, commonly used for net weight in customs declarations and material lots.",
+                "t": "Tonnes of 1000 kilograms, commonly used for bulk material and mineral quantities.",
+                "oz": "Avoirdupois ounces, commonly used for small material quantities in United States procurement.",
+                "lb": "Avoirdupois pounds, commonly used for material quantities in United States procurement.",
+                "ozt": "Troy ounces, commonly used for precious metal quantities such as gold.",
+                "short-ton": "Short tons of 2000 avoirdupois pounds, commonly used for bulk material quantities in the United States.",
+                "long-ton": "Long tons of 2240 avoirdupois pounds, commonly used for bulk material and shipping quantities in the United Kingdom.",
+                "mL": "Millilitres, commonly used for small liquid quantities.",
+                "cm3": "Cubic centimetres, commonly used for small solid and liquid volumes.",
+                "L": "Litres, commonly used for liquid and gas quantities.",
+                "m3": "Cubic metres, commonly used for bulk liquid and gas quantities.",
+                "fl-oz-us": "United States fluid ounces, commonly used for small liquid quantities.",
+                "fl-oz-imp": "Imperial fluid ounces, commonly used for small liquid quantities in the United Kingdom.",
+                "gal-us": "United States gallons of 231 cubic inches, commonly used for liquid quantities.",
+                "gal-imp": "Imperial gallons of 4.54609 litres, commonly used for liquid quantities in the United Kingdom.",
+                "bbl": "United States oil barrels of 42 United States gallons, commonly used for crude oil and petroleum product quantities.",
+                "in3": "Cubic inches, commonly used for small solid and displacement volumes.",
+                "ft3": "Cubic feet, commonly used for gas quantities and bulk volumes.",
+                "yd3": "Cubic yards, commonly used for bulk aggregate and fill material.",
+                "mm": "Millimetres, commonly used for small cut-to-length items.",
+                "cm": "Centimetres, commonly used for short lengths of tape, ribbon, and tubing.",
+                "m": "Metres, commonly used for wire, cable, tubing, and other items supplied by length.",
+                "km": "Kilometres, commonly used for bulk wire and cable quantities.",
+                "in": "International inches, commonly used for small cut-to-length items.",
+                "ft": "International feet, commonly used for wire, cable, tubing, and other items supplied by length.",
+                "yd": "International yards, commonly used for fabric and textile supplied by length.",
+                "mi": "International miles, commonly used for bulk wire, cable, and pipeline quantities.",
+                "mm2": "Square millimetres, commonly used for die area.",
+                "cm2": "Square centimetres, commonly used for wafer and substrate area.",
+                "m2": "Square metres, commonly used for sheet, foil, and laminate supplied by area.",
+                "in2": "Square inches, commonly used for die, board, and substrate area.",
+                "ft2": "Square feet, commonly used for sheet, foil, and laminate supplied by area.",
+                "yd2": "Square yards, commonly used for fabric and textile supplied by area."
+              }
+            },
+            {
+              "type": "object",
+              "title": "Custom Unit",
+              "description": "A unit of measure that is not present in the predefined set.",
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "title": "Name",
+                  "description": "The name of the custom unit of measure.",
+                  "examples": [
+                    "pennyweight",
+                    "board foot"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "title": "Description",
+                  "description": "Description of the custom unit of measure."
+                }
+              }
+            }
+          ]
         },
         "properties": {
           "type": "array",
@@ -7841,7 +7978,7 @@
               "meta:enum": {
                 "algorithm": "Mathematical function commonly used for data encryption, authentication, and digital signatures.",
                 "certificate": "An electronic document that is used to provide the identity or validate a public key.",
-                "protocol": "A set of rules and guidelines that govern the behavior and communication with each other.",
+                "protocol": "Rules for selecting and combining cryptographic algorithms in communication protocols such as TLS or data formats such as X.509.",
                 "related-crypto-material": "Other cryptographic assets related to algorithms, certificates, and protocols such as keys and tokens."
               }
             },
@@ -8061,6 +8198,52 @@
                   "items": {
                     "$ref": "#/$defs/cyclonedx-cryptography-2.0/$defs/cryptographicFunction"
                   }
+                },
+                "outputLength": {
+                  "title": "Output length",
+                  "description": "The output length provided by the cryptographic algorithm (in bits). For example: XOF output length, MAC tag length, derived key length for KDF.",
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "object",
+                      "anyOf": [
+                        {
+                          "required": [
+                            "min"
+                          ],
+                          "properties": {
+                            "min": true
+                          }
+                        },
+                        {
+                          "required": [
+                            "max"
+                          ],
+                          "properties": {
+                            "max": true
+                          }
+                        }
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "min": {
+                          "type": "integer",
+                          "title": "Minimum output length",
+                          "description": "The minimum output length provided by the cryptographic algorithm (in bits).",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "integer",
+                          "title": "Maximum output length",
+                          "description": "The maximum output length provided by the cryptographic algorithm (in bits).",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  ]
                 },
                 "classicalSecurityLevel": {
                   "type": "integer",
@@ -8488,78 +8671,17 @@
                 "version": {
                   "type": "string",
                   "title": "Protocol Version",
-                  "description": "The version of the protocol. Together with the type, it identifies the corresponding protocol entry, by exact match, in the `cryptography-defs.schema.json` subschema.",
+                  "description": "The version of the protocol. Together with the type, it identifies the corresponding entry in the cryptography registry (`cryptography-defs.json`) when an exact match exists.",
                   "examples": [
                     "1.0",
                     "1.2",
                     "1.99"
                   ]
                 },
-                "cipherSuites": {
-                  "type": "array",
-                  "title": "Cipher Suites",
-                  "description": "A list of cipher suites related to the protocol, as configured or observed for the subject of this BOM. The protocol entry in the `cryptography-defs.schema.json` subschema describes what the protocol version itself can support or negotiate.",
-                  "items": {
-                    "$ref": "#/$defs/cyclonedx-cryptography-2.0/$defs/cipherSuite",
-                    "title": "Cipher Suite"
-                  }
-                },
-                "ikev2TransformTypes": {
-                  "type": "object",
-                  "title": "IKEv2 Transform Types",
-                  "description": "The IKEv2 transform types supported (types 1-4), defined in [RFC 7296 section 3.3.2](https://www.ietf.org/rfc/rfc7296.html#section-3.3.2), and additional properties, as configured or observed for the subject of this BOM. The protocol entry in the `cryptography-defs.schema.json` subschema describes what the protocol version itself can support or negotiate.",
-                  "additionalProperties": false,
-                  "properties": {
-                    "encr": {
-                      "type": "array",
-                      "title": "Encryption Algorithms (ENCR)",
-                      "description": "Transform Type 1: encryption algorithms.",
-                      "items": {
-                        "$ref": "#/$defs/cyclonedx-cryptography-2.0/$defs/ikeV2Enc",
-                        "title": "Encryption Algorithm (ENCR)"
-                      }
-                    },
-                    "prf": {
-                      "type": "array",
-                      "title": "Pseudorandom Functions (PRF)",
-                      "description": "Transform Type 2: pseudorandom functions.",
-                      "items": {
-                        "$ref": "#/$defs/cyclonedx-cryptography-2.0/$defs/ikeV2Prf",
-                        "title": "Pseudorandom Function (PRF)"
-                      }
-                    },
-                    "integ": {
-                      "type": "array",
-                      "title": "Integrity Algorithms (INTEG)",
-                      "description": "Transform Type 3: integrity algorithms.",
-                      "items": {
-                        "$ref": "#/$defs/cyclonedx-cryptography-2.0/$defs/ikeV2Integ",
-                        "title": "Integrity Algorithm (INTEG)"
-                      }
-                    },
-                    "ke": {
-                      "type": "array",
-                      "title": "Key Exchange Methods (KE)",
-                      "description": "Transform Type 4: Key Exchange Method (KE) per [RFC 9370](https://www.ietf.org/rfc/rfc9370.html), formerly called Diffie-Hellman Group (D-H).",
-                      "items": {
-                        "$ref": "#/$defs/cyclonedx-cryptography-2.0/$defs/ikeV2Ke"
-                      }
-                    },
-                    "esn": {
-                      "type": "boolean",
-                      "title": "Extended Sequence Number (ESN)",
-                      "description": "Specifies if an Extended Sequence Number (ESN) is used."
-                    },
-                    "auth": {
-                      "type": "array",
-                      "title": "IKEv2 Authentication methods",
-                      "description": "IKEv2 Authentication method per [RFC9593](https://www.ietf.org/rfc/rfc9593.html).",
-                      "items": {
-                        "$ref": "#/$defs/cyclonedx-cryptography-2.0/$defs/ikeV2Auth",
-                        "title": "IKEv2 Authentication Method"
-                      }
-                    }
-                  }
+                "composition": {
+                  "$ref": "http://cyclonedx.org/schema/cryptography-defs.schema.json#/definitions/composition",
+                  "title": "Composition",
+                  "description": "The composition of the protocol as implemented, configured or observed for the subject of this BOM. A single observed option does not establish the full set of supported options. Algorithm names describe registry variants. Explicit references identify BOM assets. A producer may report an option by its observed identifier alone. A missing protocol version, registry entry or matching slot does not prevent reporting a composition and shall not be interpreted as absence of the capability. A slot matches the registry by role and, where needed, selecting party only when the match is unique. An unmatched slot or option remains unresolved."
                 },
                 "relatedCryptographicAssets": {
                   "$ref": "#/$defs/cyclonedx-cryptography-2.0/$defs/relatedCryptographicAssets"
@@ -8570,179 +8692,6 @@
               "type": "string",
               "title": "OID",
               "description": "The object identifier (OID) of the cryptographic asset."
-            }
-          }
-        },
-        "cipherSuite": {
-          "type": "object",
-          "title": "Cipher Suite",
-          "description": "Object representing a cipher suite.",
-          "additionalProperties": false,
-          "properties": {
-            "name": {
-              "type": "string",
-              "title": "Common Name",
-              "description": "A common name for the cipher suite.",
-              "examples": [
-                "TLS_DHE_RSA_WITH_AES_128_CCM"
-              ]
-            },
-            "algorithms": {
-              "type": "array",
-              "title": "Related Algorithms",
-              "description": "A list of algorithms related to the cipher suite.",
-              "items": {
-                "$ref": "#/$defs/cyclonedx-common-2.0/$defs/refLinkType",
-                "title": "Algorithm reference",
-                "description": "The `refId` to algorithm cryptographic asset."
-              }
-            },
-            "identifiers": {
-              "type": "array",
-              "title": "Cipher Suite Identifiers",
-              "description": "A list of common identifiers for the cipher suite.",
-              "items": {
-                "type": "string",
-                "title": "identifier",
-                "description": "Cipher suite identifier.",
-                "examples": [
-                  "0xC0",
-                  "0x9E"
-                ]
-              }
-            },
-            "tlsGroups": {
-              "type": "array",
-              "title": "TLS Groups",
-              "description": "A list of TLS named groups (formerly known as curves) for this cipher suite. These groups define the parameters for key exchange algorithms like ECDHE.",
-              "items": {
-                "type": "string",
-                "title": "Group Name",
-                "description": "The name of the TLS group.",
-                "examples": [
-                  "x25519",
-                  "ffdhe2048"
-                ]
-              }
-            },
-            "tlsSignatureSchemes": {
-              "type": "array",
-              "title": "TLS Signature Schemes",
-              "description": "A list of signature schemes supported for cipher suite. These schemes specify the algorithms used for digital signatures in TLS handshakes and certificate verification.",
-              "items": {
-                "type": "string",
-                "title": "Signature Scheme",
-                "description": "The name of the TLS signature scheme.",
-                "examples": [
-                  "ecdsa_secp256r1_sha256",
-                  "rsa_pss_rsae_sha256",
-                  "ed25519"
-                ]
-              }
-            }
-          }
-        },
-        "ikeV2Enc": {
-          "type": "object",
-          "title": "Encryption Algorithm (ENCR)",
-          "description": "Object representing an encryption algorithm (ENCR).",
-          "additionalProperties": false,
-          "properties": {
-            "name": {
-              "type": "string",
-              "title": "Name",
-              "description": "A name for the encryption method.",
-              "examples": [
-                "ENCR_AES_GCM_16"
-              ]
-            },
-            "keyLength": {
-              "type": "integer",
-              "title": "Encryption algorithm key length",
-              "description": "The key length of the encryption algorithm."
-            },
-            "algorithm": {
-              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/refLinkType",
-              "title": "Algorithm reference",
-              "description": "The `refId` to algorithm cryptographic asset."
-            }
-          }
-        },
-        "ikeV2Prf": {
-          "type": "object",
-          "title": "Pseudorandom Function (PRF)",
-          "description": "Object representing a pseudorandom function (PRF).",
-          "additionalProperties": false,
-          "properties": {
-            "name": {
-              "type": "string",
-              "title": "Name",
-              "description": "A name for the pseudorandom function.",
-              "examples": [
-                "PRF_HMAC_SHA2_256"
-              ]
-            },
-            "algorithm": {
-              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/refLinkType",
-              "title": "Algorithm reference",
-              "description": "The `refId` to algorithm cryptographic asset."
-            }
-          }
-        },
-        "ikeV2Integ": {
-          "type": "object",
-          "title": "Integrity Algorithm (INTEG)",
-          "description": "Object representing an integrity algorithm (INTEG).",
-          "additionalProperties": false,
-          "properties": {
-            "name": {
-              "type": "string",
-              "title": "Name",
-              "description": "A name for the integrity algorithm.",
-              "examples": [
-                "AUTH_HMAC_SHA2_256_128"
-              ]
-            },
-            "algorithm": {
-              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/refLinkType",
-              "title": "Algorithm reference",
-              "description": "The `refId` to algorithm cryptographic asset."
-            }
-          }
-        },
-        "ikeV2Ke": {
-          "type": "object",
-          "title": "Key Exchange Method (KE)",
-          "description": "Object representing a key exchange method (KE).",
-          "additionalProperties": false,
-          "properties": {
-            "group": {
-              "type": "integer",
-              "title": "Group Identifier",
-              "description": "A group identifier for the key exchange algorithm."
-            },
-            "algorithm": {
-              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/refLinkType",
-              "title": "Algorithm reference",
-              "description": "The `refId` to algorithm cryptographic asset."
-            }
-          }
-        },
-        "ikeV2Auth": {
-          "type": "object",
-          "title": "IKEv2 Authentication method",
-          "description": "Object representing a IKEv2 Authentication method.",
-          "additionalProperties": false,
-          "properties": {
-            "name": {
-              "type": "string",
-              "title": "Name",
-              "description": "A name for the authentication method."
-            },
-            "algorithm": {
-              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/refLinkType",
-              "title": "Algorithm reference",
-              "description": "The `refId` to algorithm cryptographic asset."
             }
           }
         },
@@ -8847,28 +8796,7 @@
           }
         },
         "relatedCryptographicAsset": {
-          "type": "object",
-          "title": "Related Cryptographic Asset",
-          "description": "A cryptographic asset related to this component.",
-          "additionalProperties": false,
-          "properties": {
-            "type": {
-              "type": "string",
-              "title": "Type",
-              "description": "The kind of referenced cryptographic asset, such as an algorithm, certificate, public key, or private key.",
-              "examples": [
-                "public-key",
-                "private-key",
-                "algorithm",
-                "certificate"
-              ]
-            },
-            "ref": {
-              "$ref": "#/$defs/cyclonedx-common-2.0/$defs/refLinkType",
-              "title": "Reference to cryptographic asset",
-              "description": "The `refId` to cryptographic asset."
-            }
-          }
+          "$ref": "http://cyclonedx.org/schema/cryptography-defs.schema.json#/definitions/relatedCryptographicAsset"
         },
         "fingerprint": {
           "title": "Fingerprint",
