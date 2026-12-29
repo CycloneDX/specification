@@ -1,0 +1,79 @@
+{
+  "$schema": "https://cyclonedx.org/schema/2.0/cyclonedx-2.0.schema.json",
+  "specFormat": "CycloneDX",
+  "specVersion": "2.0",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69bc5",
+  "version": 1,
+  "definitions": {
+    "parties": [
+      {
+        "refId": "acme",
+        "roles": [
+          {
+            "role": "provider"
+          }
+        ],
+        "organization": {
+          "name": "Acme, Inc."
+        }
+      }
+    ]
+  },
+  "inventories": [
+    {
+      "subject": {
+        "refId": "acme-portal",
+        "type": "application",
+        "name": "Acme Portal",
+        "version": "4.0"
+      },
+      "components": [
+        {
+          "refId": "pkg:npm/acme-ui@2.1.0",
+          "type": "library",
+          "name": "acme-ui",
+          "version": "2.1.0"
+        },
+        {
+          "refId": "acme-identity",
+          "type": "service",
+          "name": "Acme Identity Service",
+          "parties": [
+            {
+              "ref": "acme"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "select": "$.inventories[*].components",
+      "subjects": [
+        "acme-portal"
+      ],
+      "filter": {
+        "expression": "$[?@.type == 'service' && @.parties[?@.refId == 'acme' && @.roles[?@.role == 'provider']]]"
+      },
+      "aggregate": "complete"
+    },
+    {
+      "select": "$.inventories[*].components",
+      "subjects": [
+        "acme-portal"
+      ],
+      "filter": {
+        "expression": "$[?@.type == 'library' && @.parties[?@.refId == 'globex']]"
+      },
+      "aggregate": "not-assessed"
+    },
+    {
+      "select": "$.vulnerabilities",
+      "filter": {
+        "expression": "$[?@.ratings[?@.score >= 7]]"
+      },
+      "aggregate": "complete"
+    }
+  ]
+}
