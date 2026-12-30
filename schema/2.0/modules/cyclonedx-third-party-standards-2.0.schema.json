@@ -5,6 +5,21 @@
   "title": "CycloneDX Module for Third Party Standards",
   "$comment" : "OWASP CycloneDX is an Ecma International standard (ECMA-424) developed in collaboration between the OWASP Foundation and Ecma Technical Committee 54 (TC54). The standard is published under a royalty-free patent policy. This JSON schema is the reference implementation and is licensed under the Apache License 2.0.",
   "$defs": {
+    "ISO_639": {
+      "title": "ISO 639",
+      "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+      "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
+      "$defs": {
+        "alpha-2": {
+          "title": "ISO 639-1 alpha-2 language code",
+          "description": "An [ISO 639-1:2002](https://www.iso.org/standard/22109.html) alpha-2 language code, in lowercase (for example, `\"en\"` for English).",
+          "$comment": "The pattern validates only the syntactic format of the code. It does not verify whether the value is an officially assigned ISO 639-1 code. Implementations are responsible for validating values against the applicable ISO 639-1 code list.",
+          "type": "string",
+          "pattern": "^[a-z]{2}$",
+          "examples": [ "en", "fr", "de" ]
+        }
+      }
+    },
     "ISO_3166": {
       "title": "ISO 3166",
       "description": "Internal helpers. Not part of the public schema API — do not reference externally; may change without notice.",
@@ -48,6 +63,29 @@
           "type": "string",
           "pattern": "^[A-Z]{3}$",
           "examples": [ "EUR", "USD", "JPY" ]
+        }
+      }
+    },
+    "RFC_3339": {
+      "title": "IETF RFC 3339",
+      "description": "Internal helpers. Not part of the public schema API, do not reference externally; may change without notice.",
+      "not": { "$comment": "This schema provides definitions only and is not intended for direct validation or instantiation." },
+      "$defs": {
+        "date-time": {
+          "title": "IETF RFC 3339 date-time",
+          "description": "A date and time, expressed as an [IETF RFC 3339](https://www.rfc-editor.org/info/rfc3339/) `date-time`.",
+          "$comment": "Validation relies on the JSON Schema `date-time` format, which is defined by IETF RFC 3339.",
+          "type": "string",
+          "format": "date-time",
+          "examples": [ "2024-05-21T13:45:00Z", "2024-05-21T15:45:00.123+02:00" ]
+        },
+        "full-date": {
+          "title": "IETF RFC 3339 full-date",
+          "description": "A calendar date, expressed as an [IETF RFC 3339](https://www.rfc-editor.org/info/rfc3339/) `full-date`.",
+          "$comment": "Validation relies on the JSON Schema `date` format, which is defined by IETF RFC 3339.",
+          "type": "string",
+          "format": "date",
+          "examples": [ "2024-05-21" ]
         }
       }
     },
